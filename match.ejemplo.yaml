@@ -1,0 +1,18 @@
+match:
+  name: Mi partido
+  runs: run
+  players_per_side: 5
+
+# Si tenés las medidas reales, podés añadir length_m, width_m y goal_width_m.
+pitch:
+
+cameras:
+  - id: cam1
+    file: preparado.mp4
+    offset_s: 0
+    calibration: calib/cam1.json
+    follows: false
+
+teams:
+  - {id: A, name: Equipo A}
+  - {id: B, name: Equipo B}
