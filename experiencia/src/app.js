@@ -1185,7 +1185,7 @@ function bucle() {
 }
 
 /* ================= Ruteo ================= */
-const RUTAS = { "": "landing", "jugador": "destacados", "jugador/destacados": "destacados", "jugador/insights": "insights" };
+const RUTAS = { "": "landing", "entrar": "entrar", "predio/entrar": "entrar", "predio/partidos": "entrar", "jugador": "destacados", "jugador/destacados": "destacados", "jugador/insights": "insights" };
 function ruta() {
   const h = location.hash.replace(/^#\/?/, ""), [camino, q] = h.split("?"), v = RUTAS[camino.replace(/\/$/, "")] || "landing";
   $$(".vista").forEach(s => s.classList.toggle("is-on", s.id === "v-" + v));
@@ -1231,8 +1231,6 @@ VISTA.destacados = {
 VISTA.insights = { armar: armarInsights, topbar: VISTA.destacados.topbar, entrar: verInsights, salir: () => $("#pip").pause() };
 
 document.addEventListener("DOMContentLoaded", () => {
-  const portada = CLIPS.find(c => c.categoria === "gol" && !c.jugador && c.poster);
-  if (portada) $("#v-landing").style.setProperty("--inicio-poster", `url(${JSON.stringify(portada.poster)})`);
   Object.entries(VISTA).forEach(([n, x]) => { try { x.armar && x.armar(); } catch (e) { console.error("No se pudo armar la vista " + n, e); } });
   window.addEventListener("hashchange", ruta);
   window.addEventListener("resize", () => {

@@ -1,0 +1,86 @@
+<!-- ============ Landing (scrollea: 5 folds). Fold 1 le habla al jugador; del 2 al 5, al dueño del predio ============ -->
+<section class="vista landing" id="v-landing">
+  <!-- 1 · Héroe del jugador: un solo CTA. Mide ~88vh para que asome el fold 2 -->
+  <div class="l-fold l-hero" id="l-inicio">
+    <div class="landing__foto"></div>
+    <div class="l-hero__in">
+      <span class="t-label">Para los que juegan al fútbol</span>
+      <h1 class="t-hero">Tu partido,<br>jugada por jugada.</h1>
+      <p class="landing__sub">Al terminar, te llegan tus jugadas, tus números y tu lugar en el ranking. Sin bajar nada.</p>
+      <a class="btn btn--primary l-hero__cta" href="#/entrar">Ver mis partidos</a>
+    </div>
+    <button class="l-bajar" data-ir="l-predios"><span>¿Tenés un predio?</span><i aria-hidden="true">↓</i></button>
+  </div>
+
+  <!-- 2 · Lo que reciben tus jugadores (valor para el dueño) -->
+  <div class="l-fold l-par" id="l-predios">
+    <div class="l-par__img l-img--jugador"></div>
+    <div class="l-par__txt">
+      <span class="t-label">Para predios</span>
+      <h2 class="t-h1">Lo que reciben tus jugadores cuando terminan de jugar.</h2>
+      <ul class="l-beneficios">
+        <li><span class="l-beneficios__n">1</span><span><span class="t-h3">Sus jugadas, por WhatsApp</span><span class="t-label">Goles, asistencias y recuperos cortados solos, listos para compartir con el nombre de tu predio.</span></span></li>
+        <li><span class="l-beneficios__n">2</span><span><span class="t-h3">Sus números del partido</span><span class="t-label">Distancia, velocidad, pases y remates, comparados con su equipo y con su partido anterior.</span></span></li>
+        <li><span class="l-beneficios__n">3</span><span><span class="t-h3">Un ranking que se juega en tu cancha</span><span class="t-label">Suben o bajan con cada partido grabado, primero contra los de tu predio.</span></span></li>
+      </ul>
+      <p class="t-h2 l-por-eso">Por eso vuelven.</p>
+    </div>
+  </div>
+
+  <!-- 3 · Lo que gana tu negocio -->
+  <div class="l-fold l-par l-par--inv" id="l-negocio">
+    <div class="l-par__txt">
+      <span class="t-label" id="l-predio-ctx">Lo que gana tu negocio</span>
+      <h2 class="t-h1">Más ocupación, un ingreso nuevo por video y equipos que no se van.</h2>
+      <div class="l-numeros" id="l-numeros"></div>
+      <button class="btn btn--primary" data-ventas>Hablar con ventas</button>
+    </div>
+    <figure class="l-par__img l-img--predio l-vistazo"><figcaption class="t-micro">El panel de tu predio, con los números de cada mes</figcaption></figure>
+  </div>
+
+  <!-- 4 · Cómo funciona -->
+  <div class="l-fold l-como" id="l-como">
+    <div class="l-como__head"><span class="t-label">Cómo funciona</span><h2 class="t-h1">Sin obra, sin app y sin cambiar tu forma de reservar.</h2></div>
+    <ol class="l-pasos">
+      <li class="glass l-paso"><div class="l-paso__img l-img--kit"></div><div class="l-paso__txt"><span class="t-micro">Paso 1</span><span class="t-h2">Las cámaras que ya tenés</span><span class="t-label">Usamos las cámaras de tu predio. Si te falta una, te damos el kit para el poste.</span></div></li>
+      <li class="glass l-paso"><div class="l-paso__img l-img--tracer"><span class="l-paso__marca"><i></i>Tracer</span></div><div class="l-paso__txt"><span class="t-micro">Paso 2</span><span class="t-h2">Tracer procesa el partido</span><span class="t-label">Detecta jugadores, pelota y jugadas. Corta los clips y calcula los números de cada uno.</span></div></li>
+      <li class="glass l-paso"><div class="l-paso__img l-img--msj"><div class="l-msj">
+          <span class="t-micro l-msj__de">Área 51 · hoy 17:02</span>
+          <div class="l-msj__burbuja"><div class="l-msj__prev"></div><span class="t-label l-msj__tit">Atlético Martes 4–3 Deportivo Resaca</span><span class="t-micro">Tus jugadas y tus números, listos</span><span class="t-micro l-msj__link">tracer.app/p/area51</span></div>
+        </div></div><div class="l-paso__txt"><span class="t-micro">Paso 3</span><span class="t-h2">El link llega por WhatsApp</span><span class="t-label">O con el QR de la cancha. Cada jugador abre su partido sin bajar nada.</span></div></li>
+    </ol>
+  </div>
+
+  <!-- 5 · Cierre para el dueño -->
+  <div class="l-fold l-cierre" id="l-cierre">
+    <div class="l-cierre__caja glass">
+      <div class="l-cierre__txt">
+        <span class="t-label">Para predios</span>
+        <h2 class="t-h1">Sumá Tracer a tus canchas.</h2>
+        <p class="t-label">Te mostramos el panel con los números de un predio como el tuyo y armamos la prueba en tus canchas.</p>
+      </div>
+      <button class="btn btn--primary" data-ventas>Hablar con ventas</button>
+    </div>
+    <footer class="l-footer">
+      <span class="brand"><i></i>Tracer</span>
+      <span class="t-micro">Video, métricas y ranking para el fútbol amateur · Buenos Aires</span>
+      <span class="t-micro">Las imágenes de esta página son ilustrativas.</span>
+    </footer>
+  </div>
+
+  <!-- Modal "Hablar con ventas": no envía nada; valida, cierra y avisa -->
+  <div class="modal" id="ventas" hidden>
+    <form class="modal__caja l-ventas" role="dialog" aria-modal="true" aria-labelledby="ventas-tit" novalidate>
+      <div class="l-ventas__head"><h2 class="t-h2" id="ventas-tit">Hablemos de tu predio</h2><button type="button" class="l-ventas__x" data-cerrar aria-label="Cerrar">×</button></div>
+      <p class="t-label">Usá datos de prueba para simular la consulta.</p>
+      <div class="l-ventas__campos">
+        <label class="campo"><span class="t-label">Tu nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label class="campo"><span class="t-label">Predio</span><input name="predio" autocomplete="organization" required></label>
+        <label class="campo"><span class="t-label">Canchas</span><input name="canchas" type="number" min="1" inputmode="numeric" required></label>
+        <label class="campo"><span class="t-label">WhatsApp</span><input name="whatsapp" type="tel" autocomplete="tel" required></label>
+      </div>
+      <span class="t-micro l-ventas__error" id="ventas-error" role="alert"></span>
+      <div class="l-ventas__acciones"><button type="button" class="btn" data-cerrar>Cancelar</button><button type="submit" class="btn btn--primary">Quiero que me contacten</button></div>
+    </form>
+  </div>
+</section>

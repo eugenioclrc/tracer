@@ -357,15 +357,6 @@ body.is-fijo { overflow: hidden; height: 100vh; }
   backdrop-filter: var(--blur-prog); -webkit-backdrop-filter: var(--blur-prog); background: var(--veil-top);
   -webkit-mask-image: var(--prog-mask-top); mask-image: var(--prog-mask-top); }
 
-.inicio.is-on { display: grid; place-items: end start; min-height: 100svh; padding: calc(var(--topbar-h) + var(--s-6)) var(--margen) var(--s-9);
-  background:
-    linear-gradient(0deg, rgba(8, 9, 14, .94), transparent 80%),
-    linear-gradient(90deg, rgba(8, 9, 14, .56), rgba(8, 9, 14, .08)),
-    var(--inicio-poster, radial-gradient(ellipse at 82% 20%, var(--e2), transparent 68%)) center/cover no-repeat, var(--bg); }
-.inicio__contenido { display: flex; flex-direction: column; gap: var(--s-5); }
-.inicio__contenido h1 { font-size: clamp(3rem, 7.5vw, var(--fs-hero)); line-height: .98; }
-.inicio__contenido p { color: var(--t2); max-width: 38ch; }
-.inicio__acciones { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .card__head { display: flex; align-items: baseline; gap: var(--s-3); }
 
 /* ---- Jugador: destacados ---- */
@@ -552,7 +543,6 @@ body.is-fijo { overflow: hidden; height: 100vh; }
     --lh-num-m: 1;
   }
   body.is-fijo { height: auto; overflow: visible; }
-  .inicio.is-on { min-height: calc(100svh - var(--topbar-h)); padding-top: var(--s-6); }
   #top { position: sticky; min-height: 60px; height: auto; padding-block: var(--s-2); gap: var(--s-2) var(--s-3); flex-wrap: wrap; background: var(--bg); }
   .topbar .seg a, .topbar .seg button { padding-inline: var(--s-3); }
   .topbar__ctx { order: 1; flex-basis: 100%; white-space: normal; }
@@ -594,6 +584,169 @@ body.is-fijo { overflow: hidden; height: 100vh; }
   .modal__caja .tile__head, .modal__acciones { flex-wrap: wrap; }
   .campo { min-width: 0; }
 }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+body:has(#v-landing.is-on), body:has(#v-entrar.is-on) { --sans: Geist, system-ui, sans-serif; }
+#v-landing, #v-entrar {
+  --img-hero: url("assets/hero.jpg");
+  --img-revivi: url("assets/revivi.jpg");
+  --img-predios: url("assets/predios.jpg");
+  --img-kit: url("assets/kit.jpg");
+  --img-share: url("assets/share.jpg");
+}
+/* =========================== Landing =========================== */
+/* Scrollea: 5 folds, cada uno con una idea. La nav (Jugadores · Predios · Entrar) va en la topbar fija. */
+.landing { position: relative; }
+.l-fold { position: relative; padding: var(--s-10) var(--margen); scroll-margin-top: var(--topbar-h); }
+.l-hero { height: 88vh; min-height: 700px; padding: 0; overflow: hidden; }
+.landing__foto { position: absolute; inset: 0; background: var(--img-hero, none) center/cover no-repeat, var(--light-cool); }
+.landing__foto::after { content: ''; position: absolute; inset: 0; background: var(--veil-izq); }
+.l-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--s-11); background: var(--veil-abajo); pointer-events: none; }
+.l-hero__in { position: absolute; left: var(--margen); bottom: var(--s-11); width: 680px; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; z-index: var(--z-base); }
+.landing__sub { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-body); color: var(--t2); max-width: 520px; }
+.l-hero__cta { margin-top: var(--s-3); }
+.l-bajar { position: absolute; left: 50%; bottom: var(--s-6); transform: translateX(-50%); z-index: var(--z-base); display: inline-flex; align-items: center; gap: var(--s-3);
+  height: var(--btn-h-s); padding: 0 var(--s-5); border-radius: var(--r-pill); border: 1px solid var(--glass-stroke); background: var(--glass-fill); backdrop-filter: blur(12px);
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); color: var(--t2); transition: color var(--dur-1), border-color var(--dur-1); }
+.l-bajar:hover { color: var(--t1); border-color: var(--line-3); }
+.l-bajar i { font-style: normal; font-size: 16px; line-height: 1; color: var(--t1); animation: l-bajar 1.8s var(--ease) infinite; }
+@keyframes l-bajar { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .l-bajar i { animation: none; } }
+.l-por-eso { color: var(--t1); }
+.l-vistazo { position: relative; margin: 0; display: flex; align-items: flex-end; overflow: hidden; }
+.l-vistazo figcaption { margin: var(--s-5); padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); background: var(--veil); color: var(--t1); backdrop-filter: blur(6px); }
+.l-nav { display: flex; align-items: center; gap: var(--s-3); }
+.l-nav__link { height: var(--btn-h-s); padding: 0 var(--s-4); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); color: var(--t2); }
+.l-nav__link:hover { color: var(--t1); }
+.l-nav .l-nav__fantasma { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; color: var(--t2); }
+.l-nav .l-nav__fantasma::before, .l-nav .l-nav__fantasma::after { display: none; }
+.l-nav .l-nav__fantasma:hover { color: var(--t1); background: var(--fill-2); }
+
+/* 2 y 3 · Para el jugador / para el predio: imagen + texto */
+.l-par { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--s-10); align-items: center; }
+.l-par--inv { grid-template-columns: 1fr 1.05fr; }
+.l-par__img { height: 600px; border-radius: var(--r-xl); background-size: cover; background-position: center; border: 1px solid var(--glass-stroke); box-shadow: var(--shadow-lift); }
+.l-img--jugador { background-image: var(--img-revivi, none), var(--light-hot); }
+.l-img--predio { background-image: var(--img-predios, none), var(--light-cool); }
+.l-par__txt { display: flex; flex-direction: column; gap: var(--s-7); align-items: flex-start; }
+.l-par__txt .t-h1 { max-width: 560px; }
+.l-beneficios { list-style: none; display: flex; flex-direction: column; gap: var(--s-6); }
+.l-beneficios li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-4); }
+.l-beneficios li > span:last-child { display: flex; flex-direction: column; gap: var(--s-1); }
+.l-beneficios__n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-3); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--t2); }
+.l-numeros { display: flex; flex-direction: column; gap: var(--s-6); width: 100%; }
+.l-numero { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto auto; column-gap: var(--s-6); align-items: end; padding-top: var(--s-5); border-top: 1px solid var(--line-2); }
+.l-numero .t-num-m { grid-row: 1 / 3; white-space: nowrap; }
+.l-numero .t-h3 { align-self: end; }
+.l-numero .t-label { align-self: start; }
+
+/* 4 · Cómo funciona */
+.l-como { display: flex; flex-direction: column; gap: var(--s-9); }
+.l-como__head { display: flex; flex-direction: column; gap: var(--s-3); }
+.l-pasos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.l-paso { overflow: hidden; display: flex; flex-direction: column; }
+.l-paso__img { height: 300px; background-size: cover; background-position: center; border-bottom: 1px solid var(--glass-stroke); position: relative; }
+.l-img--kit { background-image: var(--img-kit, none), var(--bg-lente); background-position: center 30%; }
+.l-img--msj { background: var(--bg-lente); display: grid; place-items: center; overflow: hidden; }
+.l-msj { width: 250px; display: flex; flex-direction: column; gap: var(--s-2); }
+.l-msj__de { color: var(--t2); }
+.l-msj__burbuja { display: flex; flex-direction: column; gap: 2px; padding: var(--s-2) var(--s-2) var(--s-3); border-radius: var(--r-md) var(--r-md) var(--r-md) 4px;
+  background: var(--glass-fill); border: 1px solid var(--glass-stroke); box-shadow: var(--shadow-float); }
+.l-msj__prev { height: 96px; border-radius: var(--r-sm); margin-bottom: var(--s-2); background: var(--img-share, none) center 35%/cover no-repeat, var(--light-hot); }
+.l-msj__burbuja > span { padding: 0 var(--s-2); }
+.l-msj__tit { color: var(--t1); }
+.l-msj__link { color: var(--e1); }
+.l-img--tracer { background: var(--bg-lente); display: grid; place-items: center; }
+.l-img--tracer::before { content: ''; position: absolute; inset: 22% 18%; border-radius: 50%; background: var(--energy); filter: blur(var(--blur-atmos)); opacity: .55; }
+.l-paso__marca { position: relative; display: inline-flex; align-items: center; gap: var(--s-3); font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--w-h1); letter-spacing: var(--ls-h1); }
+.l-paso__marca i { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--light-hot); box-shadow: var(--glow-marca); }
+.l-paso__txt { padding: var(--s-6) var(--pad); display: flex; flex-direction: column; gap: var(--s-2); }
+
+/* 5 · Cierre + footer */
+.l-cierre { display: flex; flex-direction: column; gap: var(--s-8); padding-bottom: var(--s-7); }
+.l-cierre__caja { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8); padding: var(--s-9) var(--s-10); border-radius: var(--r-xl); }
+.l-cierre__txt { display: flex; flex-direction: column; gap: var(--s-3); max-width: 640px; }
+.l-footer { display: flex; align-items: center; gap: var(--s-7); padding-top: var(--s-7); margin-top: var(--s-6); border-top: 1px solid var(--line-1); }
+.l-footer .t-micro:last-child { margin-left: auto; }
+
+/* ---------- Modal "Hablar con ventas" (landing) ---------- */
+.modal__caja.l-ventas { width: 560px; gap: var(--s-5); }
+.l-ventas__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.l-ventas__x { width: var(--btn-h-s); height: var(--btn-h-s); border-radius: 50%; font-size: var(--fs-h3); line-height: 1; color: var(--t2); }
+.l-ventas__x:hover { color: var(--t1); background: var(--fill-2); }
+.l-ventas__campos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.l-ventas .campo input[aria-invalid] { border-color: var(--bad); }
+.l-ventas__error { min-height: 16px; color: var(--bad); }
+.l-ventas__acciones { display: flex; justify-content: flex-end; gap: var(--s-3); }
+
+/* ---------- Vista entrar (#/entrar) ---------- */
+#v-entrar.is-on { display: grid; place-items: center; overflow: hidden; }
+.e-fondo { position: absolute; inset: 0; background: var(--img-hero, none) center/cover no-repeat, var(--light-cool); filter: blur(var(--blur-atmos)) saturate(1.2); opacity: .45; pointer-events: none; }
+.e-fondo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 45%, transparent 0%, var(--bg) 100%); }
+#v-entrar .e-paso { position: relative; }
+.e-paso[hidden] { display: none; }
+.e-celu { width: 480px; padding: var(--s-9); border-radius: var(--r-xl); display: flex; flex-direction: column; gap: var(--s-6); }
+.e-celu__txt { display: flex; flex-direction: column; gap: var(--s-2); }
+.e-celu .btn { align-self: stretch; }
+.e-digitos { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-3); }
+.e-digito { height: 64px; min-width: 0; text-align: center; border-radius: var(--r-md); border: 1px solid var(--glass-stroke); background: var(--fill-1); color: var(--t1);
+  font-size: var(--fs-h2); line-height: var(--lh-h2); font-variant-numeric: tabular-nums; }
+.e-digito:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.e-prueba { color: var(--t2); margin-top: calc(-1 * var(--s-3)); }
+.e-codigo__pie { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
+.e-codigo__pie .t-label { color: var(--t2); }
+.e-link { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
+.e-link:hover { color: var(--t1); }
+.e-olvido { align-self: center; }
+.e-lista { width: 920px; display: flex; flex-direction: column; gap: var(--s-7); }
+.e-grupos { display: flex; flex-direction: column; gap: var(--s-6); }
+.e-grupo { display: flex; flex-direction: column; gap: var(--s-3); }
+.e-grupo__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line-2); }
+.e-grupo__head .t-micro { color: var(--t2); }
+.e-partido { display: grid; grid-template-columns: 180px 1fr auto 24px; align-items: center; gap: var(--s-7); padding: var(--s-5); border-radius: var(--r-lg); transition: box-shadow var(--dur-1), transform var(--dur-1) var(--ease); }
+.e-partido:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.e-partido:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.e-partido__img { display: block; width: 180px; height: 100px; border-radius: var(--r-md); object-fit: cover; object-position: center; background: var(--fill-2); }
+.e-partido__txt { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.e-partido__txt .t-label { color: var(--t2); }
+.e-partido__fin { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
+.e-res--ok { color: var(--ok); border-color: var(--ok); }
+.e-res--bad { color: var(--bad); border-color: var(--bad); }
+.e-partido__ir { font-size: var(--fs-h3); color: var(--t2); }
+.e-nota { color: var(--t2); text-align: center; }
+
+@media (max-width: 900px) {
+  .l-fold { padding-block: var(--s-8); scroll-margin-top: 72px; }
+  .l-hero { display: flex; align-items: flex-end; height: auto; min-height: min(620px, 80svh); padding: var(--s-8) var(--margen) var(--s-11); }
+  .l-hero__in { position: relative; inset: auto; width: 100%; gap: var(--s-4); }
+  .l-bajar { bottom: var(--s-4); }
+  .landing__foto::after { background: var(--veil); }
+  .l-nav { gap: var(--s-1); }
+  .l-nav .btn { padding-inline: var(--s-3); }
+  .l-par, .l-par--inv, .l-pasos { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .l-par__img, .l-paso__img { height: min(64vw, 360px); }
+  .l-img--msj { min-height: 260px; }
+  .l-par__txt, .l-como, .l-cierre { gap: var(--s-5); }
+  .l-numero { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .l-numero .t-num-m { grid-row: auto; }
+  .l-cierre__caja { flex-wrap: wrap; gap: var(--s-5); padding: var(--s-6); }
+  .l-footer { align-items: flex-start; flex-direction: column; gap: var(--s-3); margin-top: 0; }
+  .l-footer .t-micro:last-child { margin-left: 0; }
+
+  .modal__caja.l-ventas { width: min(560px, calc(100vw - 24px)); }
+  .l-ventas__campos { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .l-ventas__acciones { flex-wrap: wrap; }
+  #v-entrar.is-on { position: relative; min-height: calc(100svh - 60px); padding-block: var(--s-6); }
+  .e-celu, .e-lista { width: min(100%, 480px); }
+  .e-celu { padding: var(--s-5); gap: var(--s-4); }
+  .e-digitos { gap: var(--s-2); }
+  .e-digito { height: 50px; }
+  .e-codigo__pie { flex-wrap: wrap; gap: var(--s-2); }
+  .e-partido { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); padding: var(--s-3); }
+  .e-partido__img { width: 100%; height: auto; aspect-ratio: 16 / 9; grid-column: 1 / -1; }
+  .e-partido__fin { align-items: flex-start; }
+  .e-partido__ir { grid-column: 2; grid-row: 2 / 4; }
+}
 </style>
 </head>
 <body class="is-fijo">
@@ -604,16 +757,142 @@ body.is-fijo { overflow: hidden; height: 100vh; }
   <div class="topbar__end" id="top-end"></div>
 </header>
 
-<main class="vista inicio" id="v-landing">
-  <div class="inicio__contenido">
-    <h1 class="t-hero">Tu partido,<br>jugada por jugada.</h1>
-    <p class="t-h3">Elegí un jugador para ver sus jugadas y estadísticas.</p>
-    <div class="inicio__acciones">
-      <a class="btn btn--primary" href="#/jugador/destacados">Ver destacados</a>
-      <a class="btn" href="#/jugador/insights">Ver estadísticas</a>
+<!-- ============ Landing (scrollea: 5 folds). Fold 1 le habla al jugador; del 2 al 5, al dueño del predio ============ -->
+<section class="vista landing" id="v-landing">
+  <!-- 1 · Héroe del jugador: un solo CTA. Mide ~88vh para que asome el fold 2 -->
+  <div class="l-fold l-hero" id="l-inicio">
+    <div class="landing__foto"></div>
+    <div class="l-hero__in">
+      <span class="t-label">Para los que juegan al fútbol</span>
+      <h1 class="t-hero">Tu partido,<br>jugada por jugada.</h1>
+      <p class="landing__sub">Al terminar, te llegan tus jugadas, tus números y tu lugar en el ranking. Sin bajar nada.</p>
+      <a class="btn btn--primary l-hero__cta" href="#/entrar">Ver mis partidos</a>
+    </div>
+    <button class="l-bajar" data-ir="l-predios"><span>¿Tenés un predio?</span><i aria-hidden="true">↓</i></button>
+  </div>
+
+  <!-- 2 · Lo que reciben tus jugadores (valor para el dueño) -->
+  <div class="l-fold l-par" id="l-predios">
+    <div class="l-par__img l-img--jugador"></div>
+    <div class="l-par__txt">
+      <span class="t-label">Para predios</span>
+      <h2 class="t-h1">Lo que reciben tus jugadores cuando terminan de jugar.</h2>
+      <ul class="l-beneficios">
+        <li><span class="l-beneficios__n">1</span><span><span class="t-h3">Sus jugadas, por WhatsApp</span><span class="t-label">Goles, asistencias y recuperos cortados solos, listos para compartir con el nombre de tu predio.</span></span></li>
+        <li><span class="l-beneficios__n">2</span><span><span class="t-h3">Sus números del partido</span><span class="t-label">Distancia, velocidad, pases y remates, comparados con su equipo y con su partido anterior.</span></span></li>
+        <li><span class="l-beneficios__n">3</span><span><span class="t-h3">Un ranking que se juega en tu cancha</span><span class="t-label">Suben o bajan con cada partido grabado, primero contra los de tu predio.</span></span></li>
+      </ul>
+      <p class="t-h2 l-por-eso">Por eso vuelven.</p>
     </div>
   </div>
+
+  <!-- 3 · Lo que gana tu negocio -->
+  <div class="l-fold l-par l-par--inv" id="l-negocio">
+    <div class="l-par__txt">
+      <span class="t-label" id="l-predio-ctx">Lo que gana tu negocio</span>
+      <h2 class="t-h1">Más ocupación, un ingreso nuevo por video y equipos que no se van.</h2>
+      <div class="l-numeros" id="l-numeros"></div>
+      <button class="btn btn--primary" data-ventas>Hablar con ventas</button>
+    </div>
+    <figure class="l-par__img l-img--predio l-vistazo"><figcaption class="t-micro">El panel de tu predio, con los números de cada mes</figcaption></figure>
+  </div>
+
+  <!-- 4 · Cómo funciona -->
+  <div class="l-fold l-como" id="l-como">
+    <div class="l-como__head"><span class="t-label">Cómo funciona</span><h2 class="t-h1">Sin obra, sin app y sin cambiar tu forma de reservar.</h2></div>
+    <ol class="l-pasos">
+      <li class="glass l-paso"><div class="l-paso__img l-img--kit"></div><div class="l-paso__txt"><span class="t-micro">Paso 1</span><span class="t-h2">Las cámaras que ya tenés</span><span class="t-label">Usamos las cámaras de tu predio. Si te falta una, te damos el kit para el poste.</span></div></li>
+      <li class="glass l-paso"><div class="l-paso__img l-img--tracer"><span class="l-paso__marca"><i></i>Tracer</span></div><div class="l-paso__txt"><span class="t-micro">Paso 2</span><span class="t-h2">Tracer procesa el partido</span><span class="t-label">Detecta jugadores, pelota y jugadas. Corta los clips y calcula los números de cada uno.</span></div></li>
+      <li class="glass l-paso"><div class="l-paso__img l-img--msj"><div class="l-msj">
+          <span class="t-micro l-msj__de">Área 51 · hoy 17:02</span>
+          <div class="l-msj__burbuja"><div class="l-msj__prev"></div><span class="t-label l-msj__tit">Atlético Martes 4–3 Deportivo Resaca</span><span class="t-micro">Tus jugadas y tus números, listos</span><span class="t-micro l-msj__link">tracer.app/p/area51</span></div>
+        </div></div><div class="l-paso__txt"><span class="t-micro">Paso 3</span><span class="t-h2">El link llega por WhatsApp</span><span class="t-label">O con el QR de la cancha. Cada jugador abre su partido sin bajar nada.</span></div></li>
+    </ol>
+  </div>
+
+  <!-- 5 · Cierre para el dueño -->
+  <div class="l-fold l-cierre" id="l-cierre">
+    <div class="l-cierre__caja glass">
+      <div class="l-cierre__txt">
+        <span class="t-label">Para predios</span>
+        <h2 class="t-h1">Sumá Tracer a tus canchas.</h2>
+        <p class="t-label">Te mostramos el panel con los números de un predio como el tuyo y armamos la prueba en tus canchas.</p>
+      </div>
+      <button class="btn btn--primary" data-ventas>Hablar con ventas</button>
+    </div>
+    <footer class="l-footer">
+      <span class="brand"><i></i>Tracer</span>
+      <span class="t-micro">Video, métricas y ranking para el fútbol amateur · Buenos Aires</span>
+      <span class="t-micro">Las imágenes de esta página son ilustrativas.</span>
+    </footer>
+  </div>
+
+  <!-- Modal "Hablar con ventas": no envía nada; valida, cierra y avisa -->
+  <div class="modal" id="ventas" hidden>
+    <form class="modal__caja l-ventas" role="dialog" aria-modal="true" aria-labelledby="ventas-tit" novalidate>
+      <div class="l-ventas__head"><h2 class="t-h2" id="ventas-tit">Hablemos de tu predio</h2><button type="button" class="l-ventas__x" data-cerrar aria-label="Cerrar">×</button></div>
+      <p class="t-label">Usá datos de prueba para simular la consulta.</p>
+      <div class="l-ventas__campos">
+        <label class="campo"><span class="t-label">Tu nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label class="campo"><span class="t-label">Predio</span><input name="predio" autocomplete="organization" required></label>
+        <label class="campo"><span class="t-label">Canchas</span><input name="canchas" type="number" min="1" inputmode="numeric" required></label>
+        <label class="campo"><span class="t-label">WhatsApp</span><input name="whatsapp" type="tel" autocomplete="tel" required></label>
+      </div>
+      <span class="t-micro l-ventas__error" id="ventas-error" role="alert"></span>
+      <div class="l-ventas__acciones"><button type="button" class="btn" data-cerrar>Cancelar</button><button type="submit" class="btn btn--primary">Quiero que me contacten</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Entrar: ingresos simulados (no envían nada) ============
+     #/entrar → jugador: celular → código por WhatsApp → partidos agrupados por predio.
+     #/predio/entrar → dueño: usuario y contraseña → #/predio. Mismo fondo para que se vean de la misma familia. -->
+<main class="vista app" id="v-entrar">
+  <div class="e-fondo" aria-hidden="true"></div>
+  <!-- Jugador · paso 1: celular -->
+  <form class="e-paso glass e-celu" id="e-celu" novalidate>
+    <div class="e-celu__txt">
+      <span class="t-label">Tus partidos con Tracer</span>
+      <h1 class="t-h1">Entrá con tu celular</h1>
+      <p class="t-label">Es el mismo número con el que te anotás en el predio. Ahí te llegan tus jugadas.</p>
+    </div>
+    <label class="campo"><span class="t-label">Celular</span><input id="e-tel" type="tel" autocomplete="off" value="+54 9 11 0000-0000"></label>
+    <button type="submit" class="btn btn--primary">Continuar</button>
+  </form>
+
+  <!-- Jugador · paso 2: código por WhatsApp (se autocompleta solo, como el autocompletar de SMS) -->
+  <form class="e-paso glass e-celu" id="e-codigo" novalidate hidden>
+    <div class="e-celu__txt">
+      <span class="t-label">Tus partidos con Tracer</span>
+      <h1 class="t-h1">Ingresá el código</h1>
+      <p class="t-label" id="e-codigo-a"></p>
+    </div>
+    <div class="e-digitos" id="e-digitos" role="group" aria-label="Código de 6 dígitos"></div>
+    <span class="t-micro e-prueba">Código de prueba: 482 913</span>
+    <button type="submit" class="btn btn--primary">Verificar</button>
+    <div class="e-codigo__pie"><button type="button" class="e-link" id="e-reenviar"></button><button type="button" class="e-link" id="e-cambiar">Cambiar número</button></div>
+  </form>
+
+  <!-- Jugador · paso 3: partidos agrupados por predio -->
+  <section class="e-paso e-lista" id="e-lista" hidden>
+    <div class="app__head"><div class="app__head-txt"><span class="t-label" id="e-hola"></span><h1 class="t-h1">Tus partidos con Tracer</h1></div></div>
+    <div class="e-grupos" id="e-grupos"></div>
+    <p class="t-label e-nota">Cuando juegues en otro predio con Tracer, tus partidos aparecen acá.</p>
+  </section>
+
+  <!-- Predio: ingreso al panel -->
+  <form class="e-paso glass e-celu" id="e-predio" novalidate hidden>
+    <div class="e-celu__txt">
+      <span class="t-label" id="e-predio-ctx">Acceso predios</span>
+      <h1 class="t-h1">Ingresá a tu panel</h1>
+    </div>
+    <label class="campo"><span class="t-label">Usuario</span><input id="e-usuario" autocomplete="username" value="admin@area51"></label>
+    <label class="campo"><span class="t-label">Contraseña</span><input id="e-clave" type="password" autocomplete="current-password" value="tracer-area51"></label>
+    <button type="submit" class="btn btn--primary">Ingresar</button>
+    <button type="button" class="e-link e-olvido" id="e-olvido">¿Olvidaste tu contraseña?</button>
+  </form>
 </main>
+
 
 <!-- ============ Jugador · Destacados ============ -->
 <main class="vista app" id="v-destacados">
@@ -1906,7 +2185,7 @@ function bucle() {
 }
 
 /* ================= Ruteo ================= */
-const RUTAS = { "": "landing", "jugador": "destacados", "jugador/destacados": "destacados", "jugador/insights": "insights" };
+const RUTAS = { "": "landing", "entrar": "entrar", "predio/entrar": "entrar", "predio/partidos": "entrar", "jugador": "destacados", "jugador/destacados": "destacados", "jugador/insights": "insights" };
 function ruta() {
   const h = location.hash.replace(/^#\/?/, ""), [camino, q] = h.split("?"), v = RUTAS[camino.replace(/\/$/, "")] || "landing";
   $$(".vista").forEach(s => s.classList.toggle("is-on", s.id === "v-" + v));
@@ -1952,8 +2231,6 @@ VISTA.destacados = {
 VISTA.insights = { armar: armarInsights, topbar: VISTA.destacados.topbar, entrar: verInsights, salir: () => $("#pip").pause() };
 
 document.addEventListener("DOMContentLoaded", () => {
-  const portada = CLIPS.find(c => c.categoria === "gol" && !c.jugador && c.poster);
-  if (portada) $("#v-landing").style.setProperty("--inicio-poster", `url(${JSON.stringify(portada.poster)})`);
   Object.entries(VISTA).forEach(([n, x]) => { try { x.armar && x.armar(); } catch (e) { console.error("No se pudo armar la vista " + n, e); } });
   window.addEventListener("hashchange", ruta);
   window.addEventListener("resize", () => {
@@ -1963,6 +2240,169 @@ document.addEventListener("DOMContentLoaded", () => {
   ruta();
   requestAnimationFrame(bucle);
 });
+
+/* ---- Modal "Hablar con ventas": no envía nada. Valida que no haya campos vacíos, cierra y avisa. ---- */
+let ventasVolver = null;
+function abrirVentas() {
+  const m = $("#ventas");
+  ventasVolver = document.activeElement;
+  $("#ventas-error").textContent = "";
+  m.querySelectorAll("input").forEach(i => i.removeAttribute("aria-invalid"));
+  m.hidden = false;
+  m.querySelector("input").focus();
+}
+function cerrarVentas() {
+  const m = $("#ventas"); if (m.hidden) return;
+  m.hidden = true;
+  if (ventasVolver && ventasVolver.isConnected) ventasVolver.focus();
+}
+function armarVentas() {
+  const m = $("#ventas"), form = m.querySelector("form");
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-cerrar]")) cerrarVentas(); });
+  document.addEventListener("keydown", e => {
+    if (m.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); cerrarVentas(); return; }
+    if (e.key !== "Tab") return;   // el foco no sale del modal
+    const foco = [...m.querySelectorAll("input, button")], pri = foco[0], ult = foco[foco.length - 1];
+    if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
+    else if (!e.shiftKey && document.activeElement === ult) { e.preventDefault(); pri.focus(); }
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const vacio = [...form.querySelectorAll("input")].find(i => !i.value.trim());
+    form.querySelectorAll("input").forEach(i => i.toggleAttribute("aria-invalid", !i.value.trim()));
+    if (vacio) { $("#ventas-error").textContent = "Completá los cuatro datos así te podemos escribir."; vacio.focus(); return; }
+    form.reset(); form.querySelectorAll("input").forEach(i => i.removeAttribute("aria-invalid"));
+    cerrarVentas();
+    T.toast("Consulta de demostración completada");
+  });
+}
+
+function armarLanding() {
+  $("#l-predio-ctx").textContent = "Lo que gana tu negocio · Área 51 · Ejemplo";
+  $("#l-numeros").innerHTML = [
+    ["+24", "pts", "de ocupación en las canchas con Tracer", "84 % contra 60 % en las otras"],
+    ["$4,5 M", "", "extra por mes, por el video", "recargo de $6.000 en 751 turnos"],
+    ["$2,0 M", "", "por mes en equipos que estaban por irse", "Tracer te avisa cuáles son y les manda su último partido"],
+  ].map(([n, u, l, s]) => `<div class="l-numero"><span class="t-num-m">${n}${u ? `<span class="unidad">${u}</span>` : ""}</span><span class="t-h3">${l}</span><span class="t-label">${s}</span></div>`).join("");
+  armarVentas();
+  // [data-ir] baja a un fold; [data-ventas] abre el modal. Delegación en la topbar (ruta() la reescribe) y en la landing.
+  const clic = e => {
+    const v = e.target.closest("[data-ventas]");
+    if (v) { e.preventDefault(); abrirVentas(); return; }
+    const b = e.target.closest("[data-ir]"); if (!b) return;
+    e.preventDefault(); $("#" + b.dataset.ir).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  $("#top-end").addEventListener("click", clic);
+  $("#v-landing").addEventListener("click", clic);
+}
+
+VISTA.landing = {
+  armar: armarLanding,
+  // La landing scrollea: se saca el modo fijo que ruta() pone en todas las vistas (las demás lo recuperan al entrar).
+  entrar: () => document.body.classList.remove("is-fijo"),
+  salir: cerrarVentas,
+  topbar: () => ({ ctx: "", end: `<nav class="l-nav"><a class="btn btn--s l-nav__fantasma" href="#/predio/entrar">Acceso predios</a><button class="btn btn--s" data-ventas>Hablar con ventas</button></nav>` }),
+};
+
+// El fotograma de portada corresponde a la huella del partido de Área 51.
+const esArea51 = D.id === "e2a5e545369ed22e";
+const nombreSede = esArea51 ? "Complejo Área 51" : "Partido cargado";
+function filaPartido() {
+  const ta = equipo(TA), tb = equipo(TB), sc = M.score || {};
+  const mio = sc[MI_EQ], suyo = sc[RIVAL];
+  const res = mio == null || suyo == null ? ["neutral", "Marcador pendiente"]
+    : mio > suyo ? ["ok", "Ganaron"] : mio < suyo ? ["bad", "Perdieron"] : ["neutral", "Empataron"];
+  const gol = DEST && DEST.type === "goal" && !DEST.own_goal && DEST.player === YO && DEST.parcial ? `${DEST.autoria === "manual" ? "Gol con autoría de ejemplo" : "Tu gol"} · ${DEST.parcial[TA]}–${DEST.parcial[TB]}` : "";
+
+  const imagen = esArea51 ? "assets/partido-area51.jpg" : CLIPS.find(c => c.poster)?.poster;
+  return `<a class="e-partido glass" href="#/jugador/destacados">
+    ${imagen ? `<img class="e-partido__img" src="${esc(imagen)}" alt="" width="180" height="100">` : '<span class="e-partido__img" aria-hidden="true"></span>'}
+    <span class="e-partido__txt">
+      <span class="t-label">${esArea51 ? "Área 51 · Fútbol 6" : "Grabación del partido"}</span>
+      <span class="t-h2">${esc(ta)} ${sc[TA] ?? "s/d"}–${sc[TB] ?? "s/d"} ${esc(tb)}</span>
+    </span>
+    <span class="e-partido__fin">
+      <span class="badge e-res e-res--${res[0]}">${res[1]}</span>
+      ${gol ? `<span class="t-label">${esc(gol)}</span>` : ""}
+    </span>
+    <span class="e-partido__ir" aria-hidden="true">→</span>
+  </a>`;
+}
+
+const CODIGO = "482913", PASOS = ["e-celu", "e-codigo", "e-lista", "e-predio"];
+const esPredio = () => /^#\/predio\/entrar/.test(location.hash);
+let codigoTimers = [];
+const ACCESO_DEMO = `tracer.acceso-jugador-demo.${D.id}`;
+const accesoDemo = () => { try { return sessionStorage.getItem(ACCESO_DEMO) === "1"; } catch { return false; } };
+
+function armarEntrar() {
+  $("#e-celu").addEventListener("submit", e => { e.preventDefault(); entrarPaso(2); });
+  $("#e-codigo").addEventListener("submit", e => {
+    e.preventDefault();
+    if ($$("#e-digitos .e-digito").map(d => d.value).join("") !== CODIGO) {
+      T.toast("El código de prueba no coincide");
+      $("#e-digitos .e-digito").focus();
+      return;
+    }
+    try { sessionStorage.setItem(ACCESO_DEMO, "1"); } catch {}
+    $("#toast").classList.remove("is-on");
+    entrarPaso(3);
+  });
+  $("#e-reenviar").addEventListener("click", autocompletarCodigo);
+  $("#e-cambiar").addEventListener("click", () => entrarPaso(1));
+  $("#e-digitos").innerHTML = [...CODIGO].map((_, i) => `<input class="e-digito" inputmode="numeric" maxlength="1" aria-label="Dígito ${i + 1}">`).join("");
+  // Escribir un dígito pasa a la casilla siguiente; borrar vuelve a la anterior.
+  $("#e-digitos").addEventListener("input", e => { const n = e.target.nextElementSibling; if (e.target.value && n) n.focus(); });
+  $("#e-digitos").addEventListener("keydown", e => { const p = e.target.previousElementSibling; if (e.key === "Backspace" && !e.target.value && p) p.focus(); });
+  $("#e-predio").addEventListener("submit", e => { e.preventDefault(); location.hash = "#/predio/partidos"; });
+  $("#e-olvido").addEventListener("click", () => T.toast("Recuperación de contraseña simulada"));
+  $("#e-predio-ctx").textContent = `Acceso predios · ${nombreSede}`;
+  $("#e-hola").textContent = `Hola, ${YO}`;
+  $("#e-grupos").innerHTML = `<div class="e-grupo">
+    <div class="e-grupo__head"><span class="t-h3">${nombreSede}</span><span class="t-micro">1 partido</span></div>
+    ${filaPartido()}
+  </div>`;
+}
+function pararCodigo() { codigoTimers.forEach(clearTimeout); codigoTimers = []; }
+// Simula el autocompletar del código: un dígito cada 140 ms, y la cuenta para reenviar.
+function autocompletarCodigo() {
+  pararCodigo();
+  const ds = $$("#e-digitos .e-digito"), rapido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ds.forEach(d => d.value = "");
+  const tel = $("#e-tel").value.replace(/\D/g, "");
+  const destino = tel ? ` para el número terminado en ${tel.slice(-4)}` : "";
+  $("#e-codigo-a").textContent = `Simulación de WhatsApp${destino}. El código se completa en esta pantalla.`;
+  ds.forEach((d, i) => codigoTimers.push(setTimeout(() => { d.value = CODIGO[i]; }, rapido ? 0 : 500 + i * 140)));
+  let s = 30;
+  const tic = () => {
+    const reenviar = $("#e-reenviar");
+    reenviar.disabled = s > 0;
+    reenviar.textContent = s > 0 ? `Repetir en 0:${String(s).padStart(2, "0")}` : "Repetir código de prueba";
+    if (s-- > 0) codigoTimers.push(setTimeout(tic, 1000));
+  };
+  tic();
+}
+function entrarPaso(n) {
+  pararCodigo();
+  const sede = location.hash === "#/predio/partidos";
+  $("#e-lista h1").textContent = sede ? "Partidos del predio" : "Tus partidos con Tracer";
+  $("#e-hola").textContent = sede ? nombreSede : `Hola, ${YO}`;
+  PASOS.forEach((id, i) => { $("#" + id).hidden = i + 1 !== n; });
+  if (n === 2) autocompletarCodigo();
+  // Antes de verificar no hay sesión: el nombre aparece en la topbar recién en la lista de partidos.
+  $("#top-ctx").textContent = n === 3 ? (sede ? nombreSede : YO) : "";
+  const foco = { 1: "#e-tel", 2: "#e-codigo .btn--primary", 3: "#e-lista .e-partido", 4: "#e-predio .btn--primary" }[n];
+  $(foco).focus();
+}
+
+VISTA.entrar = {
+  armar: armarEntrar,
+  // La misma vista sirve los dos ingresos: #/predio/entrar abre el del dueño.
+  entrar: () => entrarPaso(esPredio() ? 4 : location.hash === "#/predio/partidos" || accesoDemo() ? 3 : 1),
+  salir: pararCodigo,
+  topbar: () => ({ ctx: "", end: "" }),
+};
 </script>
 </body>
 </html>

@@ -170,8 +170,10 @@ def main():
     reportes = stats_publicas(match, datos)
     src = RAIZ / "src"
     partes = {
-        "/*__CSS__*/": "\n".join((src / nombre).read_text(encoding="utf-8") for nombre in ("tokens.css", "components.css", "vistas.css")),
-        "/*__JS__*/": (src / "app.js").read_text(encoding="utf-8"),
+        "/*__CSS__*/": "\n".join((src / nombre).read_text(encoding="utf-8") for nombre in ("tokens.css", "components.css", "vistas.css", "portada.css")),
+        "/*__JS__*/": "\n".join((src / n).read_text(encoding="utf-8") for n in ("app.js", "vistas/landing.js", "vistas/entrar.js")),
+        "__LANDING__": (src / "vistas/landing.html").read_text(encoding="utf-8"),
+        "__ENTRAR__": (src / "vistas/entrar.html").read_text(encoding="utf-8"),
         "__DATOS__": embebido(datos), "__REPORTES__": embebido(reportes), "__CLIPS__": embebido(clips),
     }
     plantilla = (src / "template.html").read_text(encoding="utf-8")

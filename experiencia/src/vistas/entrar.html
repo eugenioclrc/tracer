@@ -1,0 +1,48 @@
+<!-- ============ Entrar: ingresos simulados (no envían nada) ============
+     #/entrar → jugador: celular → código por WhatsApp → partidos agrupados por predio.
+     #/predio/entrar → dueño: usuario y contraseña → #/predio. Mismo fondo para que se vean de la misma familia. -->
+<main class="vista app" id="v-entrar">
+  <div class="e-fondo" aria-hidden="true"></div>
+  <!-- Jugador · paso 1: celular -->
+  <form class="e-paso glass e-celu" id="e-celu" novalidate>
+    <div class="e-celu__txt">
+      <span class="t-label">Tus partidos con Tracer</span>
+      <h1 class="t-h1">Entrá con tu celular</h1>
+      <p class="t-label">Es el mismo número con el que te anotás en el predio. Ahí te llegan tus jugadas.</p>
+    </div>
+    <label class="campo"><span class="t-label">Celular</span><input id="e-tel" type="tel" autocomplete="off" value="+54 9 11 0000-0000"></label>
+    <button type="submit" class="btn btn--primary">Continuar</button>
+  </form>
+
+  <!-- Jugador · paso 2: código por WhatsApp (se autocompleta solo, como el autocompletar de SMS) -->
+  <form class="e-paso glass e-celu" id="e-codigo" novalidate hidden>
+    <div class="e-celu__txt">
+      <span class="t-label">Tus partidos con Tracer</span>
+      <h1 class="t-h1">Ingresá el código</h1>
+      <p class="t-label" id="e-codigo-a"></p>
+    </div>
+    <div class="e-digitos" id="e-digitos" role="group" aria-label="Código de 6 dígitos"></div>
+    <span class="t-micro e-prueba">Código de prueba: 482 913</span>
+    <button type="submit" class="btn btn--primary">Verificar</button>
+    <div class="e-codigo__pie"><button type="button" class="e-link" id="e-reenviar"></button><button type="button" class="e-link" id="e-cambiar">Cambiar número</button></div>
+  </form>
+
+  <!-- Jugador · paso 3: partidos agrupados por predio -->
+  <section class="e-paso e-lista" id="e-lista" hidden>
+    <div class="app__head"><div class="app__head-txt"><span class="t-label" id="e-hola"></span><h1 class="t-h1">Tus partidos con Tracer</h1></div></div>
+    <div class="e-grupos" id="e-grupos"></div>
+    <p class="t-label e-nota">Cuando juegues en otro predio con Tracer, tus partidos aparecen acá.</p>
+  </section>
+
+  <!-- Predio: ingreso al panel -->
+  <form class="e-paso glass e-celu" id="e-predio" novalidate hidden>
+    <div class="e-celu__txt">
+      <span class="t-label" id="e-predio-ctx">Acceso predios</span>
+      <h1 class="t-h1">Ingresá a tu panel</h1>
+    </div>
+    <label class="campo"><span class="t-label">Usuario</span><input id="e-usuario" autocomplete="username" value="admin@area51"></label>
+    <label class="campo"><span class="t-label">Contraseña</span><input id="e-clave" type="password" autocomplete="current-password" value="tracer-area51"></label>
+    <button type="submit" class="btn btn--primary">Ingresar</button>
+    <button type="button" class="e-link e-olvido" id="e-olvido">¿Olvidaste tu contraseña?</button>
+  </form>
+</main>
