@@ -1,4 +1,5 @@
 """Compila la experiencia en index.html con datos locales del partido."""
+from collections import Counter
 import hashlib
 import json
 import math
@@ -75,6 +76,29 @@ def datos_publicos(d):
             "eventos": eventos, "cuadros": cuadros, "camara": camara}
 
 
+def validar_match_de_lente(datos: dict, match: dict) -> None:
+    """Comprueba identidad de jugadores, equipos, cancha y eventos antes de combinar fuentes."""
+    campos = ["t", "type", "team", "player"]
+    campos += [k for k in ("assist", "own_goal") if any(k in e for e in datos["eventos"])]
+
+    def eventos(lista: list[dict]) -> Counter:
+        return Counter((*(e.get(k) for k in campos), e.get("reviewed") is True) for e in lista)
+
+    cancha = match["match"]["pitch"]
+    jugadores = {p["id"]: (p.get("name") or p["id"], p.get("team")) for p in match["players"]}
+    jugadores_lente = {pid: (p.get("nombre") or pid, p.get("equipo")) for pid, p in datos["jugadores"].items()}
+    equipos = {t["id"]: t.get("goals") for t in match["teams"]}
+    equipos_lente = {tid: t.get("goles") for tid, t in datos["equipos"].items()}
+    medidas = (("largo", "length_m"), ("ancho", "width_m"), ("arco", "goal_width_m"))
+    fecha = re.search(r" · (\d{4}-\d{2}-\d{2})$", datos.get("titulo", ""))
+    if (match.get("format") != "nitomatch.match" or match.get("sport") != "football"
+            or (fecha and match["match"].get("date") != fecha[1])
+            or jugadores != jugadores_lente or equipos != equipos_lente
+            or any(abs(datos["cancha"][k] - cancha[v]) > 0.01 for k, v in medidas)
+            or eventos(datos["eventos"]) != eventos(match["events"])):
+        raise ValueError("match.json no coincide con los jugadores, marcador, cancha o eventos de la lente.")
+
+
 def stats_publicas(match, datos):
     if not match:
         return {}
@@ -137,9 +161,13 @@ def embebido(data):
 def main():
     if not (RAIZ / "video.mp4").is_file():
         raise ValueError("Falta video.mp4.")
-    datos = datos_publicos(leer("datos.json"))
+    origen = leer("datos.json")
+    match = leer("match.json", {})
+    if match:
+        validar_match_de_lente(origen, match)
+    datos = datos_publicos(origen)
     clips = clips_publicos(leer("clips/clips.json", []), datos)
-    reportes = stats_publicas(leer("match.json", {}), datos)
+    reportes = stats_publicas(match, datos)
     src = RAIZ / "src"
     partes = {
         "/*__CSS__*/": "\n".join((src / nombre).read_text(encoding="utf-8") for nombre in ("tokens.css", "components.css", "vistas.css")),

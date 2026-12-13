@@ -36,16 +36,18 @@ Los identificadores A1–A6 y B1–B6 son los del seguimiento. El color y la pos
 
 Usá un MP4 de cámara fija con el mayor campo de juego visible. Si ambos arcos entran en el plano, es más fácil revisar los goles. Si el video es largo, arrancá con dos minutos para revisar el encuadre y la calibración. El análisis corre en tu computadora.
 
-Cloná este repositorio con `git clone https://github.com/eugenioclrc/tracer.git` y entrá con `cd tracer`. Desde allí instalá el motor una sola vez. En macOS o Linux necesitás Git, Bash, Python 3.12, FFmpeg con ffprobe y Node.js 20 o posterior con npm. El instalador descarga las dependencias y los modelos.
+Cloná este repositorio con `git clone https://github.com/eugenioclrc/tracer.git` y entrá con `cd tracer`. Desde allí instalá el motor una sola vez. En macOS o Linux necesitás Git, Bash, Python 3.12, FFmpeg con ffprobe y npm. Para Node.js usá la serie 24 a partir de 24.11 o la serie 22 a partir de 22.22. El instalador descarga las dependencias y los modelos.
 
 ```sh
 git clone https://github.com/nitocode/nitomatch.git nitomatch
 git -C nitomatch checkout --detach e1672544
-bash nitomatch/setup.sh
+bash nitomatch/setup.sh --torch=mps
 bash nitomatch/football.sh doctor
 ```
 
-Para calibrar con la ventana de clics, reemplazá el OpenCV sin interfaz del motor por la variante gráfica y ejecutá en una sesión de escritorio. Con un archivo de puntos ya preparado podés omitir este paso.
+El ejemplo de instalación usa una Mac con Apple Silicon. En una máquina sin GPU compatible usá `bash nitomatch/setup.sh --torch=cpu`. El primer uso descarga los pesos de detección. `doctor` muestra el dispositivo elegido.
+
+Para marcar la cancha con el mouse necesitás una sesión de escritorio. Si OpenCV informa que carece de soporte gráfico al abrir la ventana, instalá la variante gráfica en el entorno del motor. El ejemplo de Área 51 usa puntos guardados y corre sin ventana.
 
 ```sh
 nitomatch/backend/.venv/bin/python -m pip uninstall -y opencv-python-headless
