@@ -357,12 +357,14 @@ body.is-fijo { overflow: hidden; height: 100vh; }
   backdrop-filter: var(--blur-prog); -webkit-backdrop-filter: var(--blur-prog); background: var(--veil-top);
   -webkit-mask-image: var(--prog-mask-top); mask-image: var(--prog-mask-top); }
 
-.inicio.is-on { display: grid; place-items: center start; min-height: 100svh; padding: calc(var(--topbar-h) + var(--s-6)) var(--margen) var(--s-9);
+.inicio.is-on { display: grid; place-items: end start; min-height: 100svh; padding: calc(var(--topbar-h) + var(--s-6)) var(--margen) var(--s-9);
   background:
-    linear-gradient(90deg, rgba(8, 9, 14, .9), rgba(8, 9, 14, .6)),
+    linear-gradient(0deg, rgba(8, 9, 14, .94), transparent 80%),
+    linear-gradient(90deg, rgba(8, 9, 14, .56), rgba(8, 9, 14, .08)),
     var(--inicio-poster, radial-gradient(ellipse at 82% 20%, var(--e2), transparent 68%)) center/cover no-repeat, var(--bg); }
 .inicio__contenido { display: flex; flex-direction: column; gap: var(--s-5); }
-.inicio__contenido p { color: var(--t2); }
+.inicio__contenido h1 { font-size: clamp(3rem, 7.5vw, var(--fs-hero)); line-height: .98; }
+.inicio__contenido p { color: var(--t2); max-width: 38ch; }
 .inicio__acciones { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .card__head { display: flex; align-items: baseline; gap: var(--s-3); }
 
@@ -550,6 +552,7 @@ body.is-fijo { overflow: hidden; height: 100vh; }
     --lh-num-m: 1;
   }
   body.is-fijo { height: auto; overflow: visible; }
+  .inicio.is-on { min-height: calc(100svh - var(--topbar-h)); padding-top: var(--s-6); }
   #top { position: sticky; min-height: 60px; height: auto; padding-block: var(--s-2); gap: var(--s-2) var(--s-3); flex-wrap: wrap; background: var(--bg); }
   .topbar .seg a, .topbar .seg button { padding-inline: var(--s-3); }
   .topbar__ctx { order: 1; flex-basis: 100%; white-space: normal; }
@@ -603,7 +606,7 @@ body.is-fijo { overflow: hidden; height: 100vh; }
 
 <main class="vista inicio" id="v-landing">
   <div class="inicio__contenido">
-    <h1 class="t-hero">Tu partido</h1>
+    <h1 class="t-hero">Tu partido,<br>jugada por jugada.</h1>
     <p class="t-h3">Elegí un jugador para ver sus jugadas y estadísticas.</p>
     <div class="inicio__acciones">
       <a class="btn btn--primary" href="#/jugador/destacados">Ver destacados</a>
