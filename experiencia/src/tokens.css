@@ -1,0 +1,142 @@
+/* =====================================================================
+   Tracer · tokens (Brand Read v2). Única fuente de valores.
+   Los componentes y las vistas solo usan var(--…): nada de valores sueltos.
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Color: fondo ---- */
+  --bg: #06070A;
+  --bg-2: #0B0D12;
+  --bg-lente: radial-gradient(80% 70% at 50% 40%, #121735 0%, #090b16 55%, #05060a 100%);
+  --veil: rgba(6, 7, 10, .62);
+  --veil-grad: linear-gradient(180deg, rgba(6,7,10,.35) 0%, rgba(6,7,10,.70) 55%, #06070A 100%);
+  --veil-izq: linear-gradient(90deg, rgba(6,7,10,.96) 0%, rgba(6,7,10,.78) 36%, rgba(6,7,10,.10) 72%, rgba(6,7,10,.40) 100%);
+  --veil-abajo: linear-gradient(0deg, rgba(6,7,10,.80) 0%, rgba(6,7,10,0) 100%);
+  --veil-top: linear-gradient(180deg, rgba(6,7,10,.72) 0%, rgba(6,7,10,0) 100%);
+
+  /* ---- Color: texto ---- */
+  --t1: #F4F5F7;
+  --t2: #A6ACB7;
+  --t3: #6E7480;
+  --t-sobre-luz: #FFFFFF;
+  --t-sobre-luz-2: rgba(255,255,255,.86);
+  --t-sobre-verde: #0A0C05;
+
+  /* ---- Color: equipos (nunca saturados) ---- */
+  --team-a: #F2F2F2;
+  --team-b: #8A93A6;
+
+  /* ---- Color: energía (intensidad medida, nunca equipo) ---- */
+  --e1: #4F6FFF;
+  --e2: #9A5CFF;
+  --e3: #FF3D9A;
+  --e4: #FF8A2B;
+  --yo: #FF6FB5;            /* texto del jugador "yo" */
+  --energy: linear-gradient(90deg, var(--e1), var(--e2) 35%, var(--e3) 68%, var(--e4));
+
+  /* ---- Color: acción (un solo verde por pantalla) ---- */
+  --accent: #C8FF4D;
+  --accent-hover: #D6FF73;
+  --accent-glow: 0 0 0 1px rgba(200,255,77,.4), 0 12px 32px -10px rgba(200,255,77,.55);
+
+  /* ---- Color: feedback (deltas y estados). Contraste ≥ 4,5:1 sobre --bg y sobre vidrio ---- */
+  --ok: #3DDC97;            /* mejoró (11,4:1) */
+  --bad: #FF6B6B;           /* empeoró (7,3:1) */
+  --warn: #FFB547;          /* atención (11,5:1) */
+  --neutral: #A6ACB7;       /* igual o sin juicio (8,8:1) */
+
+  /* ---- Líneas ---- */
+  --line-1: rgba(255,255,255,.06);
+  --line-2: rgba(255,255,255,.10);
+  --line-3: rgba(255,255,255,.20);
+  --fill-1: rgba(255,255,255,.04);
+  --fill-2: rgba(255,255,255,.08);
+  --fill-3: rgba(255,255,255,.14);
+
+  /* ---- Vidrio ---- */
+  --glass-fill: linear-gradient(180deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.025) 100%);
+  --glass-stroke: rgba(255,255,255,.10);
+  --glass-highlight: inset 0 1px 0 rgba(255,255,255,.14);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-oscuro: rgba(10,12,18,.72);
+  --video-fondo: #000;                          /* detrás de un video mientras carga */
+  --badge-trazo: rgba(255,255,255,.35);         /* borde punteado de "Estimado / Sin verificar" */
+  --badge-luz-trazo: rgba(255,255,255,.5);      /* badge dentro de un mosaico de luz */
+  --badge-luz-fill: rgba(255,255,255,.14);
+  --sombra-texto: 0 1px 4px rgba(0,0,0,.8);     /* texto chico sobre video */
+  --glow-marca: 0 0 18px rgba(255,61,154,.5);
+  --barra-luz: linear-gradient(180deg, #7d92ff, var(--e1));  /* barra destacada (canchas con Tracer) */
+
+  /* ---- Mosaicos de luz (máximo uno por pantalla) ---- */
+  --light-hot:  radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.35) 0%, transparent 45%),
+                radial-gradient(90% 80% at 85% 100%, rgba(255,138,43,.85) 0%, transparent 60%),
+                linear-gradient(160deg, #FF3D9A 0%, #9A2CFF 100%);
+  --light-cool: radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.30) 0%, transparent 45%),
+                radial-gradient(90% 80% at 85% 100%, rgba(154,92,255,.80) 0%, transparent 60%),
+                linear-gradient(160deg, #4F6FFF 0%, #1C1F6B 100%);
+  --light-warm: radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.30) 0%, transparent 45%),
+                radial-gradient(90% 80% at 85% 100%, rgba(255,61,154,.70) 0%, transparent 60%),
+                linear-gradient(160deg, #FF8A2B 0%, #7A1F3D 100%);
+  --light-stroke: rgba(255,255,255,.18);
+  --glow-hot:  0 24px 64px -16px rgba(255,61,154,.55);
+  --glow-cool: 0 24px 64px -16px rgba(79,111,255,.55);
+  --glow-warm: 0 24px 64px -16px rgba(255,138,43,.50);
+  --num-glow: 0 0 32px rgba(255,255,255,.45);
+
+  /* ---- Sombras ---- */
+  --shadow-float: var(--glass-highlight), 0 1px 2px rgba(0,0,0,.30), 0 8px 16px -6px rgba(0,0,0,.35), 0 32px 64px -24px rgba(0,0,0,.60);
+  --shadow-lift:  var(--glass-highlight), 0 2px 4px rgba(0,0,0,.35), 0 16px 32px -8px rgba(0,0,0,.45), 0 56px 96px -32px rgba(0,0,0,.70);
+
+  /* ---- Blur ---- */
+  --blur-atmos: 48px;
+  --blur-glass: 24px;
+  --blur-prog: blur(18px);
+  --prog-mask-top: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  --prog-mask-bottom: linear-gradient(0deg, #000 0%, transparent 100%);
+
+  /* ---- Tipografía: una familia, sans neue, sin mono ---- */
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* tamaño / line-height / peso / tracking */
+  --fs-hero: 120px;  --lh-hero: 108px;  --w-hero: 200;  --ls-hero: -.06em;   /* marcador, numeral de capítulo */
+  --fs-num:  96px;   --lh-num:  88px;   --w-num:  200;  --ls-num:  -.05em;   /* numeral protagonista */
+  --fs-num-m: 64px;  --lh-num-m: 64px;  --w-num-m: 200; --ls-num-m: -.045em; /* numeral de tarjeta */
+  --fs-num-s: 40px;  --lh-num-s: 44px;  --w-num-s: 300; --ls-num-s: -.03em;  /* numeral chico */
+  --fs-h1: 44px;     --lh-h1: 52px;     --w-h1: 300;    --ls-h1: -.035em;    /* título-conclusión */
+  --fs-h2: 24px;     --lh-h2: 32px;     --w-h2: 400;    --ls-h2: -.02em;     /* título de tarjeta */
+  --fs-h3: 18px;     --lh-h3: 26px;     --w-h3: 500;    --ls-h3: -.01em;
+  --fs-body: 16px;   --lh-body: 24px;   --w-body: 400;
+  --fs-label: 14px;  --lh-label: 20px;  --w-label: 500; --ls-label: -.005em; /* rótulos: oración, --t2 */
+  --fs-micro: 13px;  --lh-micro: 18px;  --w-micro: 500; --ls-micro: .01em;   /* badges y ejes */
+
+  /* ---- Espaciado (base 4) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px; --s-10: 64px; --s-11: 80px;
+  --margen: 72px;          /* margen lateral de las vistas */
+  --gap: 24px;             /* entre tarjetas */
+  --pad: 28px;             /* interno de tarjeta */
+  --pad-s: 20px;           /* interno de tarjeta chica */
+  --topbar-h: 72px;
+  --lado-min: 380px;
+  --ins-fila-baja: 236px;  /* timeline + El equipo en Insights */
+  --versus-num: 44px;      /* ancho fijo de los números de El equipo (cifras tabulares) */
+  --versus-lab: 76px;       /* columna derecha de Destacados (el player se achica antes que esto) */
+
+  /* ---- Radios ---- */
+  --r-xl: 32px;  --r-lg: 24px;  --r-md: 16px;  --r-sm: 12px;  --r-pill: 999px;
+
+  /* ---- Controles ---- */
+  --btn-h: 48px;  --btn-h-s: 36px;  --chip-h: 32px;
+
+  /* ---- Movimiento ---- */
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --dur-1: .2s;  --dur-2: .45s;
+
+  /* ---- Capas ---- */
+  --z-base: 1;  --z-overlay: 4;  --z-topbar: 30;  --z-toast: 60;  --z-tip: 70;
+
+  /* ---- Tooltip ---- */
+  --tip-ancho-max: 280px;
+  --tip-sep: 8px;
+}

@@ -1,0 +1,189 @@
+/* =====================================================================
+   Tracer · componentes. Componentes de la interfaz.
+   ===================================================================== */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--t1); }
+body { font: var(--w-body) var(--fs-body)/var(--lh-body) var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; line-height: inherit; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Tipografía ---- */
+.t-hero  { font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: var(--w-hero); letter-spacing: var(--ls-hero); font-variant-numeric: tabular-nums; }
+.t-num   { font-size: var(--fs-num); line-height: var(--lh-num); font-weight: var(--w-num); letter-spacing: var(--ls-num); font-variant-numeric: tabular-nums; }
+.t-num-m { font-size: var(--fs-num-m); line-height: var(--lh-num-m); font-weight: var(--w-num-m); letter-spacing: var(--ls-num-m); font-variant-numeric: tabular-nums; }
+.t-num-s { font-size: var(--fs-num-s); line-height: var(--lh-num-s); font-weight: var(--w-num-s); letter-spacing: var(--ls-num-s); font-variant-numeric: tabular-nums; }
+.t-h1    { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--w-h1); letter-spacing: var(--ls-h1); }
+.t-h2    { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--w-h2); letter-spacing: var(--ls-h2); }
+.t-h3    { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-h3); letter-spacing: var(--ls-h3); }
+.t-body  { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--w-body); }
+.t-label { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); letter-spacing: var(--ls-label); color: var(--t2); }
+.t-micro { font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: var(--w-micro); letter-spacing: var(--ls-micro); color: var(--t3); }
+.t2 { color: var(--t2); } .t3 { color: var(--t3); } .t-yo { color: var(--yo); }
+.glow { text-shadow: var(--num-glow); }
+.tab { font-variant-numeric: tabular-nums; }
+.unidad { font-size: .34em; line-height: 1; letter-spacing: 0; font-weight: var(--w-body); color: var(--t2); margin-left: var(--s-2); }
+
+/* ---- Superficies ---- */
+.glass { background: var(--glass-fill); border: 1px solid var(--glass-stroke); border-radius: var(--r-lg); box-shadow: var(--shadow-float); backdrop-filter: var(--glass-blur); }
+.tile { border-radius: var(--r-lg); padding: var(--pad); display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; overflow: hidden; }
+.tile--light { border-radius: var(--r-xl); border: 1px solid var(--light-stroke); color: var(--t-sobre-luz); }
+.tile--hot  { background: var(--light-hot);  box-shadow: var(--glass-highlight), var(--glow-hot); }
+.tile--cool { background: var(--light-cool); box-shadow: var(--glass-highlight), var(--glow-cool); }
+.tile--warm { background: var(--light-warm); box-shadow: var(--glass-highlight), var(--glow-warm); }
+.tile--light .t-label, .tile--light .t-micro { color: var(--t-sobre-luz-2); }
+.tile__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.tile__foot { margin-top: auto; display: flex; gap: var(--s-3); align-items: center; }
+
+/* ---- Botones ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); height: var(--btn-h); padding: 0 var(--s-6); border-radius: var(--r-pill);
+       font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--w-label); letter-spacing: -.01em; white-space: nowrap;
+       border: 1px solid var(--glass-stroke); background: var(--fill-2); box-shadow: var(--glass-highlight); backdrop-filter: var(--glass-blur);
+       transition: background var(--dur-1); }
+.btn:hover { background: var(--fill-3); }
+.btn--primary { background: var(--accent); color: var(--t-sobre-verde); border-color: transparent; box-shadow: var(--accent-glow); }
+.btn--primary:hover { background: var(--accent-hover); }
+.btn--white { background: var(--t1); color: var(--bg); border-color: transparent; }
+.btn--s { height: var(--btn-h-s); padding: 0 var(--s-4); font-size: var(--fs-label); line-height: var(--lh-label); }
+.btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+
+/* ---- Chips ---- */
+.chips { display: flex; gap: var(--s-2); flex-wrap: nowrap; }
+.chip { height: var(--chip-h); padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid var(--glass-stroke); background: var(--fill-1);
+        font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); color: var(--t2); display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+.chip b { font-weight: var(--w-label); color: var(--t3); }
+.chip.is-on { background: var(--t1); color: var(--bg); border-color: var(--t1); }
+.chip.is-on b { color: var(--t3); }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--fill-1); border: 1px solid var(--glass-stroke); }
+.seg a, .seg button { height: var(--btn-h-s); padding: 0 var(--s-5); border-radius: var(--r-pill); display: inline-flex; align-items: center; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); color: var(--t2); }
+.seg .is-on { background: var(--t1); color: var(--bg); }
+/* En la topbar, la nav es UNA cápsula de vidrio: el fondo y el blur son del .seg, no de cada pestaña */
+.topbar .seg { background: var(--glass-oscuro); border-color: var(--glass-stroke); box-shadow: var(--glass-highlight); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+
+/* ---- Carrusel: scroll horizontal nativo (trackpad), rueda vertical → horizontal, scroll-snap. T.carrusel(el, {prev, next, pag}) ---- */
+.carrusel { position: relative; display: flex; gap: var(--s-4); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.carrusel::-webkit-scrollbar { display: none; }
+.carrusel > * { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* ---- Badges: la honestidad se ve ---- */
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: var(--r-pill); white-space: nowrap;
+         font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: var(--w-micro); letter-spacing: var(--ls-micro); color: var(--t2);
+         background: var(--fill-1); border: 1px dashed var(--badge-trazo); }
+.badge--real { background: var(--t1); color: var(--bg); border: 1px solid var(--t1); }
+.badge--real::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.tile--light .badge { color: var(--t-sobre-luz); border-color: var(--badge-luz-trazo); background: var(--badge-luz-fill); }
+
+/* ---- Métrica ---- */
+.metric { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.metric__label { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); color: var(--t2); }
+.metric__value { font-size: var(--fs-num-s); line-height: var(--lh-num-s); font-weight: var(--w-num-s); letter-spacing: var(--ls-num-s); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metric__ctx { font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--t2); }
+.metric__ctx.is-top { color: var(--t1); }
+.metric__ctx.is-top::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--e3); box-shadow: 0 0 8px var(--e3); margin-right: var(--s-2); vertical-align: 2px; }
+
+/* ---- Tarjeta de clip ---- */
+.clip-card { display: flex; flex-direction: column; gap: var(--s-2); text-align: left; min-width: 0; }
+.clip-card__thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--glass-stroke); background: var(--bg-2) center/cover no-repeat; }
+.clip-card__thumb::after { content: ''; position: absolute; inset: 0; background: var(--veil-abajo); opacity: .6; }
+.clip-card__dur { position: absolute; right: var(--s-2); bottom: var(--s-2); z-index: 1; font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: var(--w-micro); color: var(--t1); }
+.clip-card__title { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clip-card__meta { font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--t3); white-space: nowrap; }
+.clip-card.is-on .clip-card__thumb { border-color: var(--t1); box-shadow: 0 0 0 2px var(--t1); }
+.clip-card.is-yo .clip-card__title { color: var(--yo); }
+
+/* ---- Lente ---- */
+.lens { position: relative; border-radius: var(--r-xl); overflow: hidden; background: var(--bg-lente); border: 1px solid var(--glass-stroke); box-shadow: var(--shadow-lift); }
+.lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.lens canvas:active { cursor: grabbing; }
+.lens__pip { position: absolute; z-index: var(--z-overlay); left: var(--s-4); top: var(--s-4); width: 208px; height: 117px; border-radius: var(--r-sm); object-fit: cover; border: 1px solid var(--line-3); box-shadow: var(--shadow-lift); background: var(--video-fondo); }
+.lens__pipcap { position: absolute; z-index: var(--z-overlay); left: calc(var(--s-4) + var(--s-3)); top: calc(var(--s-4) + 117px - 26px); font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--t-sobre-luz); text-shadow: var(--sombra-texto); }
+.lens__presets { position: absolute; z-index: var(--z-overlay); left: var(--s-4); bottom: var(--s-4); }
+.lens__presets .chip { background: var(--glass-oscuro); backdrop-filter: blur(12px); }
+.lens__presets .chip.is-on { background: var(--t1); }
+.lens__event { position: absolute; z-index: var(--z-overlay); right: var(--s-4); top: var(--s-4); max-width: 280px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); display: none; }
+.lens__event.is-on { display: block; }
+
+/* ---- Línea de tiempo ---- */
+.timeline svg { display: block; width: 100%; overflow: visible; }
+.timeline .ev { cursor: pointer; }
+.timeline .ev:hover circle, .timeline .ev:hover rect:not(.hit) { stroke: var(--t1); }
+.timeline .dim { opacity: .12; pointer-events: none; }
+
+/* ---- Filas y tablas ---- */
+.row { display: grid; align-items: center; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line-1); min-width: 0; }
+.row:first-child { border-top: 0; }
+.row > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.is-yo > .row__name { color: var(--yo); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.dot--rec { background: var(--e3); box-shadow: 0 0 8px var(--e3); animation: latido 1.6s infinite; }
+@keyframes latido { 50% { opacity: .35; } }
+
+/* ---- Topbar ---- */
+.topbar { height: var(--topbar-h); display: flex; align-items: center; gap: var(--s-7); padding: 0 var(--margen); position: relative; z-index: var(--z-topbar); }
+.brand { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-h3); letter-spacing: -.03em; }
+.brand i { width: 18px; height: 18px; border-radius: 6px; background: var(--light-hot); box-shadow: var(--glow-marca); }
+.topbar__ctx { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--t2); white-space: nowrap; }
+.topbar__end { margin-left: auto; display: flex; gap: var(--s-3); align-items: center; }
+
+/* ---- Delta: cambio contra una referencia (▲/▼ + valor). Usar T.delta(valor, {unidad, tip, inverso}) ----
+   Verde si mejoró, rojo si empeoró; .delta--inverso para métricas donde menos es mejor (lo resuelve T.delta).
+   Siempre con tooltip que diga contra qué se compara. Sin referencia, no hay delta. */
+.delta { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: var(--fs-label); line-height: var(--lh-label);
+         font-weight: var(--w-label); font-variant-numeric: tabular-nums; color: var(--neutral); }
+.delta--ok { color: var(--ok); }
+.delta--bad { color: var(--bad); }
+.delta--igual { color: var(--neutral); }
+.delta--s { font-size: var(--fs-micro); line-height: var(--lh-micro); }
+
+/* ---- Tooltip: data-tip="…" en el disparador, o un hijo .tooltip__box (con su contenido). ----
+   El tooltip NUNCA vive dentro del contenedor: hay un solo #tooltip global (portal colgado de body, position: fixed)
+   que se posiciona con el getBoundingClientRect del disparador, se da vuelta arriba/abajo y se corre a los costados
+   para no salirse de la ventana. Así ningún overflow: hidden ni borde redondeado lo recorta.
+   .tooltip--abajo prefiere abrir hacia abajo (p. ej. en el header); .tooltip--fin queda por compatibilidad. */
+.tooltip { cursor: help; }
+.tooltip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.tooltip > .tooltip__box { display: none; }   /* fuente del contenido; lo que se ve es el portal */
+.tooltip-portal { position: fixed; z-index: var(--z-tip); left: 0; top: 0;
+  width: max-content; max-width: var(--tip-ancho-max); padding: var(--s-2) var(--s-3); border-radius: var(--r-sm);
+  background: var(--glass-oscuro); border: 1px solid var(--glass-stroke); box-shadow: var(--shadow-float); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: var(--w-micro); letter-spacing: 0; color: var(--t1); text-align: left; white-space: normal;
+  pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--dur-1) var(--ease), visibility 0s linear var(--dur-1); }
+.tooltip-portal.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur-1) var(--ease); }
+
+/* ---- Toast y tip del cursor. Toast: usar T.toast("Link copiado") ---- */
+.toast { position: fixed; left: 50%; bottom: var(--s-7); transform: translate(-50%, 20px); opacity: 0; transition: all .3s; z-index: var(--z-toast); padding: var(--s-3) var(--s-5); border-radius: var(--r-pill); font-size: var(--fs-label); line-height: var(--lh-label); pointer-events: none; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Modal ---- */
+.modal { position: fixed; inset: 0; z-index: var(--z-toast); display: grid; place-items: center; background: var(--veil); backdrop-filter: blur(6px); }
+.modal[hidden] { display: none !important; }
+.modal__caja { width: 720px; padding: var(--pad); display: flex; flex-direction: column; gap: var(--s-4); border-radius: var(--r-xl); background: var(--bg-2); }
+.modal__video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-md); background: var(--video-fondo); object-fit: contain; }
+.modal__campos { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-4); }
+.modal__acciones { justify-content: flex-end; }
+
+/* ---- Campo de formulario ---- */
+.campo { display: flex; flex-direction: column; gap: var(--s-2); }
+.campo input, .campo select { height: var(--btn-h); padding: 0 var(--s-4); border-radius: var(--r-md); border: 1px solid var(--glass-stroke); background: var(--fill-1);
+  color: var(--t1); font: var(--w-body) var(--fs-body)/var(--lh-body) var(--sans); }
+.campo input:focus-visible, .campo select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---- Trim: dos manijas sobre una pista (inputs range superpuestos) ---- */
+.trim { position: relative; height: 32px; }
+.trim__pista { position: absolute; left: 0; right: 0; top: 12px; height: 8px; border-radius: var(--r-pill); background: var(--fill-2); }
+.trim__sel { position: absolute; top: 0; bottom: 0; border-radius: var(--r-pill); background: var(--energy); }
+.trim__mango { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.trim__mango::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 18px; height: 28px; border-radius: 6px; background: var(--t1); border: 0; box-shadow: var(--shadow-float); cursor: ew-resize; }
+.trim__mango::-moz-range-thumb { pointer-events: auto; width: 18px; height: 28px; border-radius: 6px; background: var(--t1); border: 0; cursor: ew-resize; }
+.trim__mango:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); }
+.trim__info { display: flex; justify-content: space-between; gap: var(--s-4); }
+.trim__info b { color: var(--t1); font-weight: var(--w-label); }
+
+/* ---- Menú: una acción que abre opciones (p. ej. "Descargar reporte completo" → CSV / JSON) ---- */
+.menu { position: relative; }
+.menu__lista { position: absolute; right: 0; top: calc(100% + var(--s-2)); z-index: var(--z-toast); min-width: 260px; padding: var(--s-2); display: flex; flex-direction: column; gap: var(--s-1); border-radius: var(--r-lg); background: var(--bg-2); box-shadow: var(--shadow-lift); }
+.menu__lista[hidden] { display: none !important; }
+.menu__item { display: flex; flex-direction: column; gap: 2px; padding: var(--s-2) var(--s-3); border-radius: var(--r-md); color: var(--t1); font-size: var(--fs-label); line-height: var(--lh-label); }
+.menu__item:hover, .menu__item:focus-visible { background: var(--fill-2); outline: none; }

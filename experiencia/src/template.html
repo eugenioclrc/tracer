@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracer</title>
+<link rel="icon" href="data:,">
+<style>/*__CSS__*/</style>
+</head>
+<body class="is-fijo">
+<header id="top" class="topbar">
+  <a class="brand" href="#/"><i></i>Tracer</a>
+  <span class="topbar__ctx" id="top-ctx"></span>
+  <nav class="seg" id="tabs-jugador" hidden><a href="#/jugador/destacados" data-v="destacados">Destacados</a><a href="#/jugador/insights" data-v="insights">Insights</a></nav>
+  <div class="topbar__end" id="top-end"></div>
+</header>
+
+<main class="vista inicio" id="v-landing">
+  <div class="inicio__contenido">
+    <h1 class="t-hero">Tu partido</h1>
+    <p class="t-h3">Elegí un jugador para ver sus jugadas y estadísticas.</p>
+    <div class="inicio__acciones">
+      <a class="btn btn--primary" href="#/jugador/destacados">Ver destacados</a>
+      <a class="btn" href="#/jugador/insights">Ver estadísticas</a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ Jugador · Destacados ============ -->
+<main class="vista app" id="v-destacados">
+  <div class="app__head">
+    <div class="app__head-txt">
+      <span class="t-label" id="d-ctx"></span>
+      <div class="score" id="d-score"></div>
+    </div>
+  </div>
+  <div class="dest">
+    <div class="dest__top">
+      <div class="player" id="player">
+        <video id="vid" playsinline preload="metadata"></video>
+        <button class="player__play" id="vid-play" aria-label="Reproducir"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></button>
+        <span class="player__badge" id="vid-badge"></span>
+        <div class="player__rot"><div><div class="t-h2" id="vid-tit"></div><div class="t-label" id="vid-sub" role="status"></div></div></div>
+        <div class="player__bar"><i id="vid-bar"></i></div>
+      </div>
+      <div class="dest__lado">
+        <div class="tile tile--light tile--hot jugada" id="jugada"></div>
+        <div class="glass acciones" id="acciones">
+          <div class="tile__head"><span class="t-h3">Esta jugada</span></div>
+          <div class="acciones__btns">
+            <button class="btn btn--primary" id="compartir">Compartir</button>
+            <a class="btn" id="descargar" download>Descargar</a>
+            <button class="btn" id="recortar">Crear destacado</button>
+          </div>
+        </div>
+        <div class="glass premios"><div class="card__head"><span class="t-h3">Premios del partido</span></div><div class="premios__grid" id="premios"></div></div>
+      </div>
+    </div>
+    <div class="galeria">
+      <div class="galeria__head">
+        <div class="chips" id="gal-f"></div>
+        <div class="pager"><span class="t-micro tab" id="gal-pag"></span><button id="gal-prev" aria-label="Anteriores">‹</button><button id="gal-next" aria-label="Siguientes">›</button></div>
+      </div>
+      <div class="carrusel" id="gal"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ Jugador · Insights ============ -->
+<main class="vista app" id="v-insights">
+  <div class="app__head">
+    <div class="app__head-txt"><span class="t-label" id="i-ctx"></span><h1 class="t-h1" id="i-tit"></h1></div>
+    <div class="app__head-end"><div class="menu"><button class="btn btn--primary" id="i-descargar" aria-haspopup="true" aria-expanded="false">Descargar reporte completo</button>
+        <div class="menu__lista glass" id="i-menu" hidden><a class="menu__item" id="i-csv" download><span>Planilla</span><span class="t-micro">CSV · para Excel o Sheets</span></a><a class="menu__item" id="i-json" download><span>Datos</span><span class="t-micro">JSON · todas las métricas y tus jugadas</span></a></div></div></div>
+  </div>
+  <div class="ins">
+    <div class="ins__metricas" id="metricas"></div>
+    <div class="ins__grilla">
+      <!-- Cámara real y Lente, lado a lado y del mismo alto. Un solo reloj: el <video> de la cámara (#pip); la Lente lee su currentTime. -->
+      <div class="cam" id="cam">
+        <video id="pip" muted playsinline preload="metadata"></video>
+        <span class="cam__cap">Cámara del predio</span>
+        <div class="cam__barra" id="cam-barra" role="slider" tabindex="0" aria-label="Momento del partido" aria-valuemin="0" aria-valuenow="0"><i id="cam-prog"></i></div>
+      </div>
+      <div class="lens lens--compacta">
+        <canvas id="lente"></canvas>
+        <div class="lens__event glass" id="lens-ev"></div>
+        <div class="lens__presets chips" id="presets">
+          <button class="chip" data-p="transmision">TV</button><button class="chip" data-p="real">Cámara</button><button class="chip" data-p="cenital">Cenital</button><button class="chip" data-p="arco">Arco</button>
+        </div>
+        <div class="lens__ctrl"><span class="t-label tab lens__t" id="lens-t">0:00</span><button class="player__play lens__play" id="lens-play" aria-label="Reproducir"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></button></div>
+      </div>
+      <div class="glass mini equipo-card" id="equipo"></div>
+      <div class="ins__baja">
+        <div class="glass tl-card">
+          <div class="tl-card__head">
+            <div class="tl-card__txt"><span class="t-h3">Minuto a minuto<span class="info tooltip" tabindex="0" role="button" aria-label="Ver referencias">i<span class="tooltip__box" id="tl-ref"></span></span></span></div>
+            <div class="chips" id="tl-f"></div>
+          </div>
+          <div class="timeline" id="tl"><svg id="tl-svg"></svg></div>
+        </div>
+        <div class="glass mini mapa-card tooltip" id="calor-card"><span class="mini__tit">Tu mapa de calor<span class="info" tabindex="0" role="button" aria-label="Ver referencias">i</span></span><div class="mini__graf"><canvas id="calor"></canvas></div><div class="tooltip__box" id="calor-txt"></div></div>
+        <div class="glass mini mapa-card tooltip" id="mapa-card"><span class="mini__tit">Remates y goles<span class="info" tabindex="0" role="button" aria-label="Ver referencias">i</span></span><div class="mini__graf"><canvas id="mapa"></canvas></div><div class="tooltip__box" id="m-pie"></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ Crear destacado (recorte propio) ============ -->
+<div class="modal" id="recorte" hidden role="dialog" aria-modal="true" aria-labelledby="rc-tit">
+  <div class="modal__caja glass">
+    <div class="tile__head"><span class="t-h2" id="rc-tit">Crear destacado</span></div>
+    <video class="modal__video" id="rc-video" muted playsinline preload="metadata"></video>
+    <div class="trim">
+      <div class="trim__pista"><i class="trim__sel" id="rc-sel"></i></div>
+      <input type="range" class="trim__mango" id="rc-desde" aria-label="Desde">
+      <input type="range" class="trim__mango" id="rc-hasta" aria-label="Hasta">
+    </div>
+    <div class="trim__info"><span class="t-label tab" id="rc-rango"></span><span class="t-label">Duración <b class="tab" id="rc-dur"></b> · entre 5 y 60 s</span></div>
+    <div class="modal__campos">
+      <label class="campo"><span class="t-label">Título</span><input id="rc-titulo" maxlength="60"></label>
+      <label class="campo"><span class="t-label">Categoría</span><select id="rc-cat"><option value="gol">Gol</option><option value="atajada">Atajada</option><option value="jugada">Jugada</option><option value="otra">Otra</option></select></label>
+    </div>
+    <div class="tile__foot modal__acciones"><button class="btn" id="rc-cancelar">Cancelar</button><button class="btn btn--primary" id="rc-guardar">Guardar destacado</button></div>
+  </div>
+</div>
+
+<div class="toast glass" id="toast"></div>
+
+<script type="application/json" id="clips">__CLIPS__</script>
+<script type="application/json" id="reportes">__REPORTES__</script>
+<script type="application/json" id="datos">__DATOS__</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

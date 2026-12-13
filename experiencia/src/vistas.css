@@ -1,0 +1,253 @@
+/* =====================================================================
+   Tracer · vistas (layout de un solo fold a 1440×900). Solo tokens.
+   ===================================================================== */
+body.is-fijo { overflow: hidden; height: 100vh; }
+.vista { display: none; }
+.vista.is-on { display: block; }
+.app { position: fixed; inset: var(--topbar-h) 0 0 0; padding: var(--s-4) var(--margen) var(--s-7); display: none; flex-direction: column; gap: var(--s-5); }
+.app.is-on { display: flex; }
+.app__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-6); flex: none; }
+.app__head-txt { min-width: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.app__head-end { display: flex; gap: var(--s-3); align-items: center; flex: none; }
+#top { position: fixed; top: 0; left: 0; right: 0; }
+/* Blur progresivo del header: el pseudo va DETRÁS del contenido (z-index -1 dentro del contexto de #top), así no
+   difumina la nav. La máscara apaga el blur hacia abajo. */
+#top { z-index: var(--z-topbar); isolation: isolate; }
+#top::before { content: ''; position: absolute; z-index: -1; inset: 0 0 calc(-1 * var(--s-6)); pointer-events: none;
+  backdrop-filter: var(--blur-prog); -webkit-backdrop-filter: var(--blur-prog); background: var(--veil-top);
+  -webkit-mask-image: var(--prog-mask-top); mask-image: var(--prog-mask-top); }
+
+.inicio.is-on { display: grid; place-items: center start; min-height: 100svh; padding: calc(var(--topbar-h) + var(--s-6)) var(--margen) var(--s-9);
+  background:
+    linear-gradient(90deg, rgba(8, 9, 14, .9), rgba(8, 9, 14, .6)),
+    var(--inicio-poster, radial-gradient(ellipse at 82% 20%, var(--e2), transparent 68%)) center/cover no-repeat, var(--bg); }
+.inicio__contenido { display: flex; flex-direction: column; gap: var(--s-5); }
+.inicio__contenido p { color: var(--t2); }
+.inicio__acciones { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.card__head { display: flex; align-items: baseline; gap: var(--s-3); }
+
+/* ---- Jugador: destacados ---- */
+.score { display: flex; align-items: baseline; gap: var(--s-6); white-space: nowrap; }
+.score__eq { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--w-h2); letter-spacing: var(--ls-h2); }
+.score__eq--b { color: var(--t2); }
+.dest { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--s-5); }
+.dest__top { flex: 1; min-height: 0; display: flex; gap: var(--gap); }
+.dest__lado { flex: 1; min-width: var(--lado-min); display: flex; flex-direction: column; gap: var(--s-3); min-height: 0; }
+/* El player toma el ratio real del video (--ratio, de videoWidth/videoHeight); ajustarPlayer() fija ancho y alto para
+   que entre en el fold: si no entra, se achica. Nunca se recorta (object-fit: contain). */
+.player { position: relative; flex: none; height: 100%; aspect-ratio: var(--ratio, 16 / 9); border-radius: var(--r-xl); overflow: hidden; background: var(--video-fondo); border: 1px solid var(--glass-stroke); box-shadow: var(--shadow-lift); }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.player__play { position: absolute; z-index: var(--z-overlay); left: var(--s-5); top: var(--s-5); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-stroke); background: var(--glass-oscuro); backdrop-filter: var(--glass-blur); display: grid; place-items: center; }
+.player__play svg { width: 16px; height: 16px; fill: var(--t1); }
+.player.is-playing .player__play { opacity: 0; transition: opacity var(--dur-1); }
+.player.is-playing:hover .player__play { opacity: 1; }
+.player__badge { position: absolute; z-index: var(--z-overlay); right: var(--s-5); top: var(--s-5); }
+.player__badge .badge:not(.badge--real) { color: var(--t1); background: var(--bg); }
+.player__rot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: var(--s-11) var(--s-7) var(--s-6); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-6); pointer-events: none; }
+.player__rot::before { content: ''; position: absolute; inset: 0; backdrop-filter: var(--blur-prog); -webkit-mask-image: var(--prog-mask-bottom); mask-image: var(--prog-mask-bottom); background: var(--veil-abajo); }
+.player__rot > * { position: relative; min-width: 0; }
+.player__bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px; background: var(--fill-2); }
+.player__bar i { display: block; height: 100%; width: 0; background: var(--t1); }
+.jugada { flex: none; padding: var(--s-5) var(--s-6); }
+.jugada__cuerpo { display: grid; grid-template-columns: auto 1fr; gap: var(--s-6); align-items: center; margin-top: 0; }
+.jugada__txt { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; min-width: 0; }
+.jugada__txt p { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--t-sobre-luz); }
+.acciones { flex: none; padding: var(--s-3) var(--s-5); display: flex; flex-direction: column; gap: var(--s-2); }
+.acciones__btns { display: flex; gap: var(--s-3); }
+.acciones__btns .btn { flex: 1; padding: 0 var(--s-3); }
+.premios { flex: 1; min-height: 0; padding: var(--s-3) var(--s-5); display: flex; flex-direction: column; gap: var(--s-2); }
+.premios .card__head { padding-bottom: 0; }
+.premios__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-4); }
+.premio { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.premio__nombre { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.premio.is-yo .premio__nombre { color: var(--yo); }
+.galeria { flex: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.galeria__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.galeria__vacia { padding: var(--s-6) 0; }
+.pager { display: flex; gap: var(--s-2); align-items: center; }
+.pager button { width: var(--btn-h-s); height: var(--btn-h-s); border-radius: 50%; border: 1px solid var(--glass-stroke); background: var(--fill-1); display: grid; place-items: center; font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--t1); }
+.pager button:disabled { opacity: .3; cursor: default; }
+#gal > .clip-card { flex-basis: calc((100% - 5 * var(--s-4)) / 6); }
+
+/* ---- Jugador: insights ---- */
+.ins { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--s-4); }
+.ins__metricas { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
+.met { padding: var(--s-4) var(--s-5); display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.met__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.met__d { display: flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+.met__d:first-of-type { margin-top: var(--s-1); }
+
+/* Fila media: cámara y Lente (ancho por el alto de la fila: --cam-w = alto × ratio real del video, --lens-w = alto × 16/9)
+   y El equipo a la derecha. Fila de abajo: el timeline y los dos mapas lado a lado; el ancho de cada mapa (--mapa-w)
+   sale del alto de la fila para que la cancha llene su tarjeta, con tope para que el timeline conserve ~45 % del ancho.
+   Todo lo calcula ajustarInsights(). */
+.ins__grilla { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cam-w, 469px) var(--lens-w, 469px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) var(--fila-baja, var(--ins-fila-baja)); gap: var(--s-4); }
+.ins__baja { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--mapa-w, 320px) var(--mapa-w, 320px); gap: var(--s-4); }
+.ins__baja > .tl-card { min-width: 0; }
+
+/* Cámara del predio: video real con su ratio (--ratio desde videoWidth/videoHeight), sin recortar */
+.cam { position: relative; height: 100%; width: 100%; border-radius: var(--r-xl); overflow: hidden; background: var(--video-fondo); border: 1px solid var(--glass-stroke); box-shadow: var(--shadow-lift); }
+.cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.cam__cap { position: absolute; z-index: var(--z-overlay); left: var(--s-3); bottom: calc(var(--s-3) + 6px); padding: 2px var(--s-2); border-radius: var(--r-pill, 999px); background: rgba(8, 9, 14, .72); backdrop-filter: blur(8px); font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--t1); pointer-events: none; }
+.cam__barra { position: absolute; z-index: var(--z-overlay); left: 0; right: 0; bottom: 0; height: 6px; background: var(--fill-2); cursor: pointer; transition: height var(--dur-1); }
+.cam__barra:hover, .cam__barra:focus-visible { height: 10px; outline: none; }
+.cam__barra i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--t1); }
+
+/* Lente compacta */
+.lens--compacta { height: 100%; width: 100%; }
+/* velo abajo: los chips y el reloj nunca quedan sobre líneas de la cancha */
+.lens--compacta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; border-radius: 0 0 inherit inherit; background: linear-gradient(to bottom, rgba(8, 9, 14, 0), rgba(8, 9, 14, .92) 70%); pointer-events: none; }
+.lens--compacta .lens__presets { left: var(--s-3); bottom: var(--s-3); }
+.lens--compacta .lens__ctrl { right: var(--s-3); bottom: var(--s-3); }
+.lens--compacta .lens__event { right: var(--s-3); top: var(--s-3); max-width: 200px; }
+.lens--compacta .chip { height: 28px; padding: 0 var(--s-3); }
+.lens--compacta .chip:not(.is-on) { background: rgba(14, 15, 21, .94); }
+.lens__ctrl { position: absolute; z-index: var(--z-overlay); display: flex; align-items: center; gap: var(--s-2); }
+.lens__play { position: static; width: 36px; height: 36px; }
+.lens__t { color: var(--t1); text-shadow: var(--sombra-texto); }
+
+/* Tarjetas chicas de datos */
+.mini { padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; min-height: 0; }
+.mini canvas { display: block; border-radius: var(--r-sm); background: var(--bg-lente); }
+.mini__tit { flex: none; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--w-h3); color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Columna de mapas: dos tarjetas que se reparten el alto de la fila. Título arriba; cuerpo = cancha (manda el alto)
+   a la izquierda y referencias a la derecha. Nada de texto dentro del dibujo. */
+.mapa-card { padding: var(--s-3) var(--s-4); gap: var(--s-2); }
+/* La cancha ocupa toda la tarjeta (en su proporción); las referencias son un panel flotante del tooltip global,
+   que abre con hover o foco sobre la tarjeta o el ícono i. Nada se trunca. */
+.mapa-card.tooltip { cursor: default; }
+.mapa-card .mini__graf { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.mini__tit { display: flex; align-items: center; gap: var(--s-2); }
+.info { display: inline-grid; place-items: center; flex: none; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--t3);
+  color: var(--t2); font-size: 10px; line-height: 1; font-weight: var(--w-label); font-style: normal; cursor: help; }
+.info:hover, .info:focus-visible, .mapa-card:hover .info { border-color: var(--t2); color: var(--t1); }
+.info:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tl-card__txt .t-h3 { display: flex; align-items: center; gap: var(--s-2); }
+.tip-panel { display: flex; flex-direction: column; gap: var(--s-1); max-width: 300px; color: var(--t2); }
+.tip-panel__tit { color: var(--t1); font-weight: var(--w-label); }
+.tip-panel b.tab { color: var(--t1); font-weight: var(--w-label); }
+.tip-panel__pista { color: var(--t3); }
+.ref-linea { display: block; }
+.ref-escala i { display: inline-block; width: 28px; height: 6px; margin-right: var(--s-2); border-radius: var(--r-pill); background: var(--energy); vertical-align: 1px; }
+.ref { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: var(--s-1); vertical-align: 0; }
+.ref:not(:first-child) { margin-left: var(--s-2); }
+.ref--gol { background: var(--t2); }
+.ref--remate { border: 1.5px solid var(--t2); }
+.ref--yo { background: var(--yo); }
+.ref--eq { background: var(--team-a); }
+.ref--rival { background: var(--team-b); }
+.ref--atajada { width: 7px; height: 7px; border-radius: 1px; border: 1.5px solid var(--t2); transform: rotate(45deg); }
+.ref--recupero { width: 5px; height: 5px; background: var(--t2); }
+.ref--pase { width: 1.5px; height: 9px; border-radius: 1px; background: var(--t2); }
+
+/* El equipo: título arriba; encabezado de equipos alineado a las columnas de barras; cada fila con track siempre
+   visible (aunque el valor sea 0) y números de ancho fijo con cifras tabulares. */
+.equipo-card { padding: var(--s-4); gap: var(--s-3); }
+.versus { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.versus__fila { display: grid; grid-template-columns: var(--versus-num) minmax(0, 1fr) var(--versus-lab) minmax(0, 1fr) var(--versus-num); gap: var(--s-2); align-items: center; }
+.versus__fila--head { grid-template-columns: minmax(0, 1fr) var(--versus-lab) minmax(0, 1fr); }
+.versus__eq { font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: var(--w-label); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--t2); }
+.versus__eq--a { justify-content: flex-end; }
+.versus__eq i { width: 8px; height: 8px; border-radius: 50%; }
+.versus__eq--a i { background: var(--team-a); }
+.versus__eq--b i { background: var(--team-b); }
+.versus__num { font-size: var(--fs-micro); line-height: var(--lh-micro); font-variant-numeric: tabular-nums; color: var(--t2); text-align: right; white-space: nowrap; }
+.versus__num--b { text-align: left; }
+.versus__num.is-gana { color: var(--t1); font-weight: var(--w-label); }
+.versus__lab { font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--t2); text-align: center; white-space: nowrap; }
+.versus__track { position: relative; height: 6px; border-radius: var(--r-pill); background: var(--fill-1); overflow: hidden; }
+.versus__track i { position: absolute; top: 0; bottom: 0; border-radius: var(--r-pill); }
+.versus__track--a i { right: 0; background: var(--team-a); }
+.versus__track--b i { left: 0; background: var(--team-b); }
+
+/* Timeline */
+.tl-card { min-height: 0; padding: var(--s-4) var(--pad); display: flex; flex-direction: column; gap: var(--s-2); }
+.tl-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2) var(--s-4); }
+.tl-card__txt { display: flex; flex-direction: column; min-width: max-content; flex: 1 0 auto; }
+.tl-card__txt > .t-h3, .tl-card__txt > .t-micro { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-card__head > .chips { flex: none; }
+.tl-card .timeline { flex: 1; min-height: 0; }
+.timeline svg { height: 100%; }
+.t-h2 .delta, .t-h3 .delta { margin-left: var(--s-2); }
+.recorte-badge { position: absolute; z-index: 1; left: var(--s-2); top: var(--s-2); }
+
+.timeline .ev.fuera { cursor: default; }
+
+/* ---- Insights en pantallas más chicas (1280 y menos): chips compactos según el ancho de su tarjeta ---- */
+.tl-card, .lens--compacta { container-type: inline-size; }
+@container (max-width: 820px) {
+  .tl-card .chips .chip { height: 28px; padding: 0 var(--s-2); gap: var(--s-1); font-size: var(--fs-micro); line-height: var(--lh-micro); }
+  .tl-card .chips { gap: var(--s-1); }
+}
+@container (max-width: 500px) {
+  .tl-card .chips .chip b { display: none; }   /* en tarjetas angostas los chips muestran solo el tipo */
+}
+@container (max-width: 420px) {
+  .lens--compacta .chip { height: 26px; padding: 0 var(--s-2); font-size: var(--fs-micro); line-height: var(--lh-micro); }
+  .lens--compacta .lens__presets { gap: var(--s-1); }
+  .lens--compacta #lens-t { display: none; }   /* el momento ya lo dice la barra de la cámara */
+}
+
+@media (min-width: 901px) and (max-height: 780px) {
+  #v-insights { gap: var(--s-4); padding-bottom: var(--s-4); }
+  #v-insights .met { padding-block: var(--s-3); }
+  #v-insights .equipo-card { padding-block: var(--s-3); gap: var(--s-2); }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --margen: 16px;
+    --pad: 16px;
+    --gap: 16px;
+    --fs-hero: clamp(52px, 12vw, 88px);
+    --lh-hero: 1;
+    --fs-h1: 32px;
+    --lh-h1: 1.15;
+    --fs-num: 66px;
+    --lh-num: 1;
+    --fs-num-m: 48px;
+    --lh-num-m: 1;
+  }
+  body.is-fijo { height: auto; overflow: visible; }
+  #top { position: sticky; min-height: 60px; height: auto; padding-block: var(--s-2); gap: var(--s-2) var(--s-3); flex-wrap: wrap; background: var(--bg); }
+  .topbar .seg a, .topbar .seg button { padding-inline: var(--s-3); }
+  .topbar__ctx { order: 1; flex-basis: 100%; white-space: normal; }
+  .topbar__end:empty, .topbar__ctx:empty { display: none; }
+  .app { position: static; }
+  .app__head { align-items: flex-start; flex-wrap: wrap; gap: var(--s-4); }
+  .app__head-end { justify-content: space-between; flex: 1 1 auto; flex-wrap: wrap; }
+  .menu__lista { left: 0; right: auto; }
+
+  .dest__top { flex-direction: column; }
+  .dest__lado { min-width: 0; }
+  .player { width: 100%; height: auto; scroll-margin-top: 92px; }
+  .player__rot { padding: var(--s-8) var(--s-4) var(--s-4); }
+  .score, .acciones__btns { flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+  .score__eq { font-size: var(--fs-h3); }
+  .galeria__head { flex-wrap: wrap; gap: var(--s-2); }
+  #gal > .clip-card { flex-basis: calc((100% - var(--s-4)) / 2); }
+
+  .ins__metricas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: var(--s-2); }
+  .met { padding: var(--s-3); }
+  .met__head { flex-wrap: wrap; gap: var(--s-1); }
+  .met__d { white-space: normal; }
+  .ins__grilla { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ins__baja { grid-template-columns: minmax(0, 1fr); }
+  .cam, .lens--compacta { height: auto; aspect-ratio: 16 / 9; }
+  .cam__barra { height: 20px; touch-action: none; }
+  .cam__barra:hover, .cam__barra:focus-visible { height: 20px; }
+  .cam__cap { bottom: 24px; }
+  .lens canvas { touch-action: pan-y; }
+  .lens--compacta .chip { padding-inline: var(--s-2); }
+  .lens--compacta #lens-t { display: block; }
+  .mini__graf { flex: none; height: min(48vw, 230px); }
+  .versus { gap: var(--s-2); }
+  .tl-card__head { flex-direction: column; align-items: flex-start; }
+  .tl-card__head > .chips { flex-wrap: wrap; }
+  .tl-card .timeline { flex: none; height: 160px; }
+  .timeline .ev.dim { pointer-events: none; }
+  .modal__caja { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+  .modal__caja .tile__head, .modal__acciones { flex-wrap: wrap; }
+  .campo { min-width: 0; }
+}

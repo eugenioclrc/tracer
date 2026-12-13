@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+.env.*
+*.mp4
+!experiencia/video.mp4
+!experiencia/clips/*.mp4
