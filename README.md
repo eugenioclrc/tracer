@@ -6,15 +6,15 @@ Tracer convierte una grabación de fútbol amateur en jugadas que se pueden volv
 
 ## Cómo lo deberíamos probar
 
-Para probar esta rama en tu computadora, corré `ruby -run -e httpd experiencia -b 127.0.0.1 -p 4390` desde la raíz y abrí la [vista previa local](http://127.0.0.1:4390/).
+Para analizar tu propio archivo, seguí la sección [Cómo procesar un video](#cómo-procesar-un-video). La experiencia incluye un partido de fútbol 6 en Área 51. Ya está procesado. Podés recorrerla desde una computadora o un celular. El acceso de demostración usa datos precargados y el código se completa en el navegador.
 
-Para analizar tu propio archivo, seguí la sección [Cómo procesar un video](#cómo-procesar-un-video). La experiencia incluye un partido de fútbol 6 en Área 51. Ya está procesado. Se puede recorrer desde una computadora o un celular, sin cuenta, contraseña ni claves de API.
-
-1. **Abrí la [vista previa en el navegador](http://127.0.0.1:4390/).** En la portada «Tu partido, jugada por jugada», elegí **Ver mis partidos**. Dejá el celular de prueba, tocá **Continuar**, verificá el código de demostración **482913** y abrí la tarjeta del partido de Área 51. Deberías ver el marcador **4–3** y un selector de jugador en la parte superior. En un celular, desplazate hacia abajo para ver la galería.
+1. **Abrí la [demo en GitHub Pages](https://eugenioclrc.github.io/tracer/experiencia/).** En la portada «Tu partido, jugada por jugada», elegí **Ver mis partidos**. Dejá el celular de prueba, tocá **Continuar**, verificá el código de demostración **482913** y abrí la tarjeta del partido de Área 51. Deberías ver el marcador **4–3** y un selector de jugador en la parte superior. En un celular, desplazate hacia abajo para ver la galería.
 2. **Compará dos jugadores.** Elegí **A1**, tocá **Mis jugadas** y reproducí una recuperación. Cambiá a **B1**. La galería y las estadísticas cambian con el perfil. En **Del equipo** también aparecen goles cuyo autor individual quedó sin identificar.
 3. **Revisá un gol en la cancha.** Entrá en **Insights**. En **Minuto a minuto**, elegí **Goles** y tocá la marca del **2–0** en **2:15**. El video se ubica unos segundos antes para que veas cómo se arma la jugada. El video empieza a reproducirse. Alterná **Cámara** y **Cenital**. Los puntos representan a los jugadores en el mismo instante de la grabación.
 4. **Descargá una jugada.** Volvé a **Destacados**, seleccioná una tarjeta de la galería y tocá **Descargar**. Se guarda un archivo MP4 que podés reproducir fuera de Tracer. **Crear destacado** también permite elegir inicio y fin, ponerle un título y guardar un recorte en ese navegador.
 5. **Descargá las estadísticas.** Volvé a **Insights**, seleccioná **B1** y abrí **Descargar reporte completo**. Elegí **Planilla** para obtener un CSV, o **Datos** para obtener un JSON. El reporte de B1 contiene **11 pases completos de 14 intentados**.
+
+Para probar el ingreso de un predio, abrí **Acceso predios** desde la portada y tocá **Ingresar** con los datos de prueba precargados (usuario `admin@area51`, contraseña `tracer-area51`). Vas a ver **Partidos del predio**. Abrí la tarjeta de Área 51 para ver el partido.
 
 ### Ejecutarlo en tu computadora
 

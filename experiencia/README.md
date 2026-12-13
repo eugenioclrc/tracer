@@ -2,6 +2,8 @@
 
 [Abrir la experiencia publicada](https://eugenioclrc.github.io/tracer/experiencia/) · [Destacados](https://eugenioclrc.github.io/tracer/experiencia/#/jugador/destacados) · [Insights](https://eugenioclrc.github.io/tracer/experiencia/#/jugador/insights)
 
+En la portada, tocá **Ver mis partidos**, dejá el celular de prueba y tocá **Continuar**. Cuando se complete el código local **482913**, tocá **Verificar** y abrí el partido.
+
 Elegí un jugador por su ID de seguimiento. **Destacados** permite ver las jugadas del jugador y de su equipo, crear un recorte, copiar su enlace y descargarlo. **Insights** sincroniza el video con la cancha y la línea de tiempo, muestra métricas del partido y exporta CSV o JSON.
 
 El marcador cuenta los goles del equipo. Si un gol carece de una atribución individual, aparece en las jugadas del equipo. Las métricas físicas son estimaciones del seguimiento. Los recortes propios se guardan en el navegador para el partido y jugador seleccionados. La descarga de recortes propios requiere compatibilidad del navegador con MediaRecorder y la captura de video.
