@@ -7,6 +7,7 @@ __pycache__/
 *.mp4
 !experiencia/video.mp4
 !experiencia/clips/*.mp4
+!experiencia/highlights/*.mp4
 /nitomatch/
 /mi-partido/
 /prueba-area51/

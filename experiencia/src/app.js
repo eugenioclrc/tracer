@@ -839,6 +839,7 @@ function armarGaleria() {
 function elegirClip(c, reproducir) {
   if (!c) return;
   clipSel = c;
+  if (window.T.alElegirClip) window.T.alElegirClip(c);   // src/vistas/highlight.js
   const v = $("#vid");
   v.src = c.archivo; v.poster = c.miniatura || c.poster || "";
   $("#vid-tit").textContent = tituloClip(c);

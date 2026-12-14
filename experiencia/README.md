@@ -18,6 +18,7 @@ En esta misma carpeta, colocá las siguientes entradas.
 | `video.mp4` | Video del partido correspondiente al export. |
 | `match.json` | Opcional. Estadísticas y mapas de calor del mismo partido, con los mismos IDs de seguimiento. |
 | `clips/clips.json` | Opcional. Lista de clips. Cada clip indica `categoria`, `equipo`, `jugador` (o `null` para una jugada de equipo), `t` en el reloj del partido e `inicio` y `fin` en segundos del video fuente. `archivo` apunta a un MP4 dentro de `clips/`. `poster` puede apuntar a una miniatura local. |
+| `highlights/highlights.json` | Opcional. Relatores y videos verticales ya armados. `t` y `categoria` los enganchan con un clip. Sin este archivo, el botón **Crear highlight relatado** no aparece. |
 
 Ejecutá `python3 build.py` para generar `index.html`. Serví la carpeta con un servidor estático que acepte solicitudes HTTP Range y abrí `index.html`. El sitio funciona en la raíz o en un subdirectorio. Los MP4 y las miniaturas deben permanecer en sus rutas relativas al HTML.
 
