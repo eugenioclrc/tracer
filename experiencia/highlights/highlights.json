@@ -1,0 +1,68 @@
+{
+ "_nota": "Highlights ya armados. `t` y `categoria` los enganchan con el clip de la galería. Un relator sin versión aparece como Próximamente.",
+ "compartir_x": "https://x.com/intent/post",
+ "relatores": [
+  {
+   "id": "pollo",
+   "nombre": "Pollo Vignolo",
+   "estilo": "Arranca bajito y explota"
+  },
+  {
+   "id": "closs",
+   "nombre": "Mariano Closs",
+   "estilo": "Tenso, rápido, a puro grito"
+  },
+  {
+   "id": "victorhugo",
+   "nombre": "Víctor Hugo Morales",
+   "estilo": "Poético y emocionado"
+  }
+ ],
+ "jugadas": [
+  {
+   "t": 135,
+   "categoria": "gol",
+   "versiones": {
+    "pollo": {
+     "archivo": "highlights/gol-2-15-pollo.mp4",
+     "poster": "highlights/gol-2-15-pollo.jpg",
+     "relato": [
+      "La agarra en el medio… y arranca",
+      "¡Levanta la cabeza, la abre, pasa de largo el defensor!",
+      "¡Juancho, al medio, al medio…!",
+      "¡GOOOOOOL!",
+      "¡Golazo de Atlético Martes!",
+      "Qué pase, por favor…",
+      "¡Esto es fútbol, señores!"
+     ]
+    },
+    "closs": {
+     "archivo": "highlights/gol-2-15-closs.mp4",
+     "poster": "highlights/gol-2-15-closs.jpg",
+     "relato": [
+      "La agarra en el medio… y arranca",
+      "¡Levanta la cabeza, la abre, pasa de largo el defensor!",
+      "¡Juancho, al medio, al medio…!",
+      "¡GOOOOOOL!",
+      "¡Golazo de Atlético Martes!",
+      "Qué pase, por favor…",
+      "¡Esto es fútbol, señores!"
+     ]
+    },
+    "victorhugo": {
+     "archivo": "highlights/gol-2-15-victorhugo.mp4",
+     "poster": "highlights/gol-2-15-victorhugo.jpg",
+     "relato": [
+      "La agarra en el medio… y arranca",
+      "¡Levanta la cabeza, la abre, pasa de largo el defensor!",
+      "¡Juancho, al medio, al medio…!",
+      "¡GOOOOOOL!",
+      "¡Golazo de Atlético Martes!",
+      "Qué pase, por favor…",
+      "¡Esto es fútbol, señores!"
+     ]
+    }
+   }
+  }
+ ]
+}
