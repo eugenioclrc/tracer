@@ -1,6 +1,6 @@
 # Tracer
 
-Tracer convierte una grabación de fútbol amateur en jugadas que se pueden volver a ver desde la ficha de cada jugador. El video del partido y la reconstrucción de la cancha comparten el mismo reloj. Al elegir una acción podés ver qué pasó, consultar las estadísticas del turno y descargar el recorte.
+Tracer convierte una grabación de fútbol amateur en jugadas que se pueden volver a ver desde la ficha de cada jugador. El video del partido y la reconstrucción de la cancha comparten el mismo reloj. Al elegir una acción podés ver qué pasó, consultar las estadísticas del turno y descargar el recorte. Un gol también se puede convertir en un video vertical con relato para compartir.
 
 **[Abrir la demo de Tracer](https://eugenioclrc.github.io/tracer/experiencia/)** · [Destacados](https://eugenioclrc.github.io/tracer/experiencia/#/jugador/destacados) · [Insights](https://eugenioclrc.github.io/tracer/experiencia/#/jugador/insights) · [Gol del 2–0 en MP4](https://eugenioclrc.github.io/tracer/experiencia/clips/equipo-A-02-gol-135s.mp4)
 
@@ -13,6 +13,7 @@ Para analizar tu propio archivo, seguí la sección [Cómo procesar un video](#c
 3. **Revisá un gol en la cancha.** Entrá en **Insights**. En **Minuto a minuto**, elegí **Goles** y tocá la marca del **2–0** en **2:15**. El video se ubica unos segundos antes para que veas cómo se arma la jugada. El video empieza a reproducirse. Alterná **Cámara** y **Cenital**. Los puntos representan a los jugadores en el mismo instante de la grabación.
 4. **Descargá una jugada.** Volvé a **Destacados**, seleccioná una tarjeta de la galería y tocá **Descargar**. Se guarda un archivo MP4 que podés reproducir fuera de Tracer. **Crear destacado** también permite elegir inicio y fin, ponerle un título y guardar un recorte en ese navegador.
 5. **Descargá las estadísticas.** Volvé a **Insights**, seleccioná **B1** y abrí **Descargar reporte completo**. Elegí **Planilla** para obtener un CSV, o **Datos** para obtener un JSON. El reporte de B1 contiene **11 pases completos de 14 intentados**.
+6. **Creá un highlight relatado.** Volvé a **Destacados**, entrá en **Del equipo** y abrí el **Gol · 2–0**. Tocá **Crear highlight relatado** y elegí relator: **Pollo Vignolo**, **Mariano Closs** o **Víctor Hugo Morales**. Vas a leer el relato y ver un video vertical listo para compartir en X o descargar.
 
 Para probar el ingreso de un predio, abrí **Acceso predios** desde la portada y tocá **Ingresar** con los datos de prueba precargados (usuario `admin@area51`, contraseña `tracer-area51`). Vas a ver **Partidos del predio**. Abrí la tarjeta de Área 51 para ver el partido.
 
@@ -33,6 +34,8 @@ Abrí [Tracer en localhost](http://127.0.0.1:8000/) y seguí los cinco pasos de 
 El ejemplo incluye 12 jugadores, 29 jugadas descargables y un video de 12:30, sin pista de audio. La actividad analizada llega a 11:50. Los siete goles del 4–3 fueron revisados en video. En esta grabación se publican como goles de equipo, porque la identidad de quien dio el último toque quedó sin confirmar.
 
 Los identificadores A1–A6 y B1–B6 son los del seguimiento. El color y la posición pueden confundirse cuando dos jugadores se tapan. La distancia, la velocidad, los sprints y el mapa de calor se estiman a partir de la trayectoria y de la calibración de la cámara. El tiempo visible cuenta los intervalos en los que hubo trayectoria. Pases y recuperaciones son inferencias del motor. Una raya o un valor vacío indica que falta esa medición.
+
+El highlight relatado es una demostración. Las voces de los relatores están generadas con IA y la pantalla lo aclara. Los tres videos del gol del 2–0 ya vienen armados, por eso el botón aparece solo en esa jugada.
 
 ## Cómo procesar un video
 
